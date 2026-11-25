@@ -81,7 +81,7 @@ test('all production styles parse and shopping styles keep the sky visible until
  const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
  const dom=new JSDOM('<!doctype html><html data-theme="dark"><body class="shop-active"><canvas id="snow"></canvas></body></html>',{virtualConsole:vc});
  try{
-  for(const f of ['pet.css','app.css','cosmic.css','storefront.css','tech.css','refined.css','discovery.css','cyber.css']){const style=dom.window.document.createElement('style');style.textContent=fs.readFileSync('dist/'+f,'utf8').replace(/^@charset[^;]+;\s*/,'');dom.window.document.head.append(style);}
+  for(const f of ['pet.css','app.css','cosmic.css','storefront.css','tech.css','refined.css','discovery.css','cyber.css','galactic.css','navigation.css','planet-goods.css','ui-upgrade.css']){const style=dom.window.document.createElement('style');style.textContent=fs.readFileSync('dist/'+f,'utf8').replace(/^@charset[^;]+;\s*/,'');dom.window.document.head.append(style);}
   const sky=dom.window.document.getElementById('snow');assert.equal(dom.window.getComputedStyle(sky).display,'block');sky.hidden=true;assert.equal(dom.window.getComputedStyle(sky).display,'none');assert.deepEqual(errors,[]);
  }finally{dom.window.close();}
 });

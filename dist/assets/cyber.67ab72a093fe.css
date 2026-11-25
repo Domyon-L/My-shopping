@@ -92,6 +92,9 @@ html[data-theme=dark] .detail-price-panel{background:linear-gradient(135deg,#131
 html[data-theme=dark] .primary{border-radius:9px;background:linear-gradient(115deg,var(--accent),#c8b4ff);color:#091329;border-color:transparent}
 html[data-theme=dark] .primary:hover{background:linear-gradient(115deg,#b0edff,#e2caff);color:#071125}
 html[data-theme=dark] .personal-form input[type=text],html[data-theme=dark] .personal-form select{background:#101a30;border-color:#48648570}
+html[data-theme=dark] .cloud-field{border-color:#48648570;background:linear-gradient(120deg,#101a30,#0d1428)}
+html[data-theme=dark] .cloud-actions button{background:#131d33;border-color:#34516f;color:#bbd6ed}
+html[data-theme=dark] .cloud-actions .primary{background:var(--accent);border-color:var(--accent);color:#0b1630}
 html[data-theme=dark] .interest-chips label{background:#111b31;border-color:#2a4460;border-radius:9px}
 html[data-theme=dark] .interest-chips label:has(input:checked){background:#253152;border-color:#a3bbef;color:#e4edff}
 html[data-theme=dark] .search-suggestions{background:#0d152b;border-color:#6e89ae80;box-shadow:0 18px 55px #01020bd9;border-radius:13px}

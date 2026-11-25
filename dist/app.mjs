@@ -2,8 +2,11 @@ import {brandKey,brandDirectory} from './brand-core.mjs';
 import {TYPE_ORDER,BANDS,freshState,filterCatalog,catalogNavigation,parseSearch,money,comparable,isListed} from './catalog-core.mjs';
 import {normalizePreferences,PERSONAL_TYPES,withinBudget,upgradeReason,personalMatch,suggestions} from './personal-core.mjs';
 import {shopIcon} from './shop-icons.mjs';
+import {trySession,startSignIn,finishSignIn,signOut,loadCloudSnapshot,saveCloudFavorites,saveCloudRecent,saveCloudProfile} from './cloud-core.mjs';
+import {normalizePlanetGoods,filterPlanetGoods,featuredPlanetGoods} from './planet-goods-core.mjs';
 const {items:catalogItems,meta}=window.CATALOG;
 const brandPicks=window.BRAND_PICKS?.picks||[];
+const planetGoods=normalizePlanetGoods(window.PLANET_GOODS||{},catalogItems);
 let selectedBrand='';
 const items=catalogItems.filter(x=>isListed(x));
 const $=id=>document.getElementById(id);
@@ -17,7 +20,70 @@ let preferences=normalizePreferences(storage.get('domyon-preferences',{}));
 storage.set('domyon-preferences',preferences);
 let recent=storage.get('domyon-recent',[]);recent=Array.isArray(recent)?[...new Set(recent.filter(Number.isInteger))].filter(id=>items.some(x=>x.id===id)).slice(0,8):[];
 const initialState=()=>({...freshState(),valueFirst:true,preferredTypes:preferences.interests,personalized:storage.get('domyon-personalized',true)!==false});
-let state=initialState(),results=[],detailId=null,detailOpener=null,toastTimer=null,searchTimer=null,displayedLimit=24,mobileFiltersOpen=false,composing=false;
+let state=initialState(),results=[],detailId=null,detailOpener=null,toastTimer=null,searchTimer=null,displayedLimit=24,mobileFiltersOpen=false,composing=false,planetTag='全部';
+// 云端账号状态：cloudUser 为当前会话，cloudBusy 表示正在与云服务通信
+let cloudUser=null,cloudBusy=false,cloudMessage='';
+const cloudOwnerName=()=>cloudUser&&cloudUser.user&&cloudUser.user.name?cloudUser.user.name:null;
+const cloudOfflineHint='未登录时，偏好与浏览记录保存在此浏览器。登录 WorkBuddy 账号后，收藏、偏好与浏览记录会同步到云端。';
+// 页面可能已被关闭（跳转或离开），此时不再操作 DOM
+const cloudDom=()=>{try{return typeof document!=='undefined'&&document&&document.body?document:null;}catch{return null;}};
+function setCloudMessage(text){cloudMessage=text;renderCloudPanel();}
+function renderCloudPanel(){
+ const doc=cloudDom();if(!doc)return;
+ const status=doc.getElementById('cloudStatus');if(!status)return;
+ const signedIn=!!cloudUser;
+ let text=cloudMessage||(signedIn?'已登录：'+(cloudOwnerName()||'WorkBuddy 账号')+'，改动会自动同步到云端。':cloudOfflineHint);
+ if(cloudBusy)text+='（正在连接云端…）';
+ status.textContent=text;
+ const signIn=doc.getElementById('cloudSignIn'),signOutBtn=doc.getElementById('cloudSignOut'),syncNow=doc.getElementById('cloudSyncNow');
+ if(signIn){signIn.hidden=signedIn;signIn.disabled=cloudBusy;}
+ if(signOutBtn){signOutBtn.hidden=!signedIn;signOutBtn.disabled=cloudBusy;}
+ if(syncNow){syncNow.hidden=!signedIn;syncNow.disabled=cloudBusy;}
+}
+async function cloudWrite(kind,payload){
+ if(!cloudUser)return false;
+ try{
+  if(kind==='favorites')await saveCloudFavorites(payload,cloudOwnerName());
+  else if(kind==='recent')await saveCloudRecent(payload,cloudOwnerName());
+  else await saveCloudProfile(payload,cloudOwnerName());
+  return true;
+ }catch(e){
+  setCloudMessage('云端同步失败：'+(e&&e.message?e.message:'云端未接受写入')+'（本机数据已保留）');
+  return false;
+ }
+}
+async function hydrateFromCloud(){
+ const snap=await loadCloudSnapshot();
+ if(!cloudDom())return;
+ if(snap.favorites.length){
+  favorites=snap.favorites.filter(id=>items.some(x=>x.id===id));
+  storage.set('boutique-favorites-v2',favorites);
+ }
+ if(snap.profile){
+  const p=snap.profile;
+  preferences=normalizePreferences({schema_version:21,legacy_interests:preferences.legacy_interests,nickname:p.nickname,budget:p.budget,scene:p.scene,interests:Array.isArray(p.interests)?p.interests:[],accent:p.accent,intensity:p.intensity,cosmicTone:p.cosmic_tone});
+  storage.set('domyon-preferences',preferences);
+  storage.set('domyon-personalized',p.personalized!==false);
+  storage.set('domyon-effects',p.effects!==false);
+ }
+ if(snap.recent.length){
+  recent=snap.recent.filter(id=>items.some(x=>x.id===id)).slice(0,8);
+  storage.set('domyon-recent',recent);
+ }
+ applyPreferences();update({preferredTypes:preferences.interests});fillPersonal();renderPersonalSummary();render();
+}
+async function ensureCloudSession(){
+ if(cloudUser||cloudBusy)return;
+ cloudBusy=true;renderCloudPanel();
+ const session=await trySession();
+ if(!cloudDom()){cloudBusy=false;return;}
+ if(session){
+  cloudUser=session;
+  try{await hydrateFromCloud();if(cloudDom())setCloudMessage('已登录：'+(cloudOwnerName()||'WorkBuddy 账号')+'，云端数据已恢复。');}
+  catch(e){setCloudMessage('云端数据读取失败：'+(e&&e.message?e.message:'请稍后重试')+'（仍使用本机数据）');}
+ }else{setCloudMessage(cloudOfflineHint);}
+ cloudBusy=false;renderCloudPanel();
+}
 let compact=innerWidth<=600;
 const icon=shopIcon;
 const scrollCatalog=()=>{$('products').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
@@ -61,13 +127,13 @@ function render(){
   $('favCount').textContent=favorites.filter(id=>items.some(x=>x.id===id)).length;$('totalStat').textContent=items.length;$('verifiedStat').textContent=items.filter(x=>x.price.kind==='documented').length;$('newStat').textContent=items.filter(x=>x.isNew).length;
   $('auditSummary').textContent=`当前展示 ${items.length} 件商品，其中 ${items.filter(x=>x.price.kind==='historical').length} 件为原目录历史参考价，${items.filter(x=>x.price.kind==='documented').length} 件有近期价格来源；${meta.hidden_count} 件未核价商品暂不展示。原目录记录与收藏均保留。`;
   document.querySelectorAll('.quick-browse [data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===state.valueMode)));
-  renderPersonalSummary();renderValuePicks();renderBrandTeasers();
+  renderPersonalSummary();renderValuePicks();renderBrandTeasers();renderPlanetGoods();
   renderTray();document.dispatchEvent(new CustomEvent('catalog:render'));
 }
 function update(changes){clearTimeout(searchTimer);displayedLimit=24;Object.assign(state,changes,{page:1});render();}
 function reset(){clearTimeout(searchTimer);displayedLimit=24;mobileFiltersOpen=false;state=initialState();render();}
 function startSearch(q){state=initialState();mobileFiltersOpen=false;update({q:q.trim()});}
-function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];storage.set('boutique-favorites-v2',favorites);render();if($('detailDialog').open)renderDetail();toast(favorites.includes(id)?'已加入收藏':'已取消收藏');}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];storage.set('boutique-favorites-v2',favorites);render();if($('detailDialog').open)renderDetail();toast(favorites.includes(id)?'已加入收藏':'已取消收藏');cloudWrite('favorites',favorites);}
 function toggleCompare(id){if(compare.includes(id))compare=compare.filter(x=>x!==id);else{if(compare.length>=3){toast('最多对比 3 件商品，请先移除一件');return;}compare.push(id);}storage.set('boutique-compare-v2',compare);render();if($('detailDialog').open)renderDetail();}
 function renderTray(){const xs=compare.map(id=>items.find(x=>x.id===id));$('compareTray').hidden=!xs.length;$('compareCount').textContent=`${xs.length} / 3`;$('compareNames').innerHTML=xs.map(x=>`<button data-compare="${x.id}" aria-label="从对比中移除${esc(x.product)}">${esc(x.model||x.product)} ×</button>`).join('');$('compareOpen').disabled=xs.length<2;}
 function purchaseDetail(x){const why=upgradeReason(x);return `<div class="detail-purchase"><h4>${x.price.max>100?'为什么值得超过 100 元':'百元购买建议'}</h4><p>${esc(x.price.max>100?(why||'具体型号、规格或质量依据不足，暂不作超预算推荐。'):(x.purchase?.value||'历史记录只供预算浏览，购买前先核对实际型号、包装和当前售价。'))}</p><small>购买建议依据公开功能与适用条件；未进行实物质量测试。</small></div>`;}
@@ -82,16 +148,16 @@ function renderDetail(){
  const overview=x.overview||(historical?`${x.product}，原目录归于${x.type} / ${x.category}。具体型号与规格资料尚未补全。`:x.variant);
  const priceEvidence=historical?'<p>原记录未保存价格来源网址，当前报价待核对。此区间不能视为指定型号或包装的现价。</p>':sourceLink(x.price.url,x.price.label||'参考价格来源');
  const sources=x.source.urls.map(source=>sourceLink(source.url,source.label)).join('');
- $('detailContent').innerHTML=`<div class="detail-hero"><div class="detail-heading"><div class="product-brand">${esc(x.brand)} · ${esc(x.category)}</div><h2 id="detailTitle">${esc(x.product)}</h2><p class="detail-variant">${esc(historical?'原目录商品 · 具体型号与包装待核对':x.variant)}</p><div class="detail-highlights">${(x.highlights||[]).map(v=>'<span>'+esc(v)+'</span>').join('')}</div></div><aside class="detail-price-panel ${x.price.min!==x.price.max?'price-range':''}"><span>${caption}</span><div class="detail-price">${money(x.price)}</div><small>${historical?'原记录日期':'核对日期'} ${esc(x.price.observed_at)}</small><p>${priceExplanation}</p><button data-favorite="${x.id}" class="primary" aria-pressed="${favorites.includes(x.id)}">${favorites.includes(x.id)?'♥ 已收藏':'♡ 收藏这件好物'}</button></aside></div><nav class="detail-tabs" aria-label="详情章节"><button data-detail-section="detailOverview">商品概览</button><button data-detail-section="detailSpecs">规格信息</button><button data-detail-section="detailUsage">使用与包装</button><button data-detail-section="detailPriceSource">价格依据</button></nav><div class="detail-body"><section id="detailOverview"><h3>商品概览</h3><p>${esc(overview)}</p>${purchaseDetail(x)}<dl class="identity-list"><div><dt>具体型号</dt><dd>${esc(x.model||'原记录未注明')}</dd></div><div><dt>商品品类</dt><dd>${esc(x.type+' / '+x.group+' / '+x.category)}</dd></div>${x.fit.length?`<div><dt>适用场景</dt><dd>${esc(x.fit.join('、'))}</dd></div>`:''}</dl></section><section id="detailSpecs"><h3>${hasSpecs?'完整规格':'规格信息'}</h3>${hasSpecs?`<dl class="spec-list">${Object.entries(x.specs).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'<p>原记录未保存可对应到具体型号的参数、材质与尺寸资料。</p>'}</section><section id="detailUsage"><h3>使用与包装</h3><div class="usage-grid"><div><h4>包装内容</h4>${list(x.package||['原记录未注明包装内容，需核对实际销售版本。'])}</div><div><h4>日常使用</h4>${list(x.care||(historical?['按实际型号的说明书确认使用与保养方式。']:x.limits))}</div></div><div class="detail-limit"><h4>购买前确认</h4>${list(historical?['确认实际型号、包装数量、规格与当前价格。']:x.limits)}</div></section><section id="detailPriceSource"><h3>价格依据</h3><dl class="identity-list"><div><dt>价格口径</dt><dd>${caption} · 人民币</dd></div><div><dt>价格区间</dt><dd>${money(x.price)}</dd></div><div><dt>${historical?'原记录日期':'价格日期'}</dt><dd>${esc(x.price.observed_at)}</dd></div>${!historical?`<div><dt>对应规格</dt><dd>${esc(x.price.variant||x.variant)}</dd></div>`:''}</dl><p>${esc(x.price.note||priceExplanation)}</p>${priceEvidence}<details class="detail-sources"><summary>产品资料与说明书</summary>${sources||'<p>原记录未保存产品资料来源或说明书。</p>'}${x.source.checked_at?'<p>产品资料核对于 '+esc(x.source.checked_at)+'。实物测试：未进行；购买时请确认批次、当地售后与销售包装。</p>':'<p>型号、规格与当前价格尚未核验。</p>'}</details></section><div class="detail-actions"><button data-compare="${x.id}" class="primary" aria-pressed="${compare.includes(x.id)}">${compare.includes(x.id)?'移出对比':'⇄ 加入对比'}</button><button data-close="detailDialog">继续逛逛 →</button></div></div>`;
+ $('detailContent').innerHTML=`<div class="detail-hero"><div class="detail-heading"><div class="product-brand">${esc(x.brand)} · ${esc(x.category)}</div><h2 id="detailTitle">${esc(x.product)}</h2><p class="detail-variant">${esc(historical?'原目录商品 · 具体型号与包装待核对':x.variant)}</p><div class="detail-highlights">${(x.highlights||[]).map(v=>'<span>'+esc(v)+'</span>').join('')}</div></div><aside class="detail-price-panel ${x.price.min!==x.price.max?'price-range':''}"><span>${caption}</span><div class="detail-price">${money(x.price)}</div><small>${historical?'原记录日期':'核对日期'} ${esc(x.price.observed_at)}</small><p>${priceExplanation}</p><button data-favorite="${x.id}" class="primary" aria-pressed="${favorites.includes(x.id)}">${favorites.includes(x.id)?'♥ 已收藏':'♡ 收藏这件好物'}</button></aside></div><nav class="detail-tabs" aria-label="详情章节"><button data-detail-section="detailOverview">商品概览</button><button data-detail-section="detailSpecs">规格信息</button><button data-detail-section="detailUsage">使用与包装</button><button data-detail-section="detailPriceSource">价格依据</button></nav><div class="detail-body"><section id="detailOverview"><h3>商品概览</h3><p>${esc(overview)}</p>${purchaseDetail(x)}<dl class="identity-list"><div><dt>具体型号</dt><dd>${esc(x.model||'原记录未注明')}</dd></div><div><dt>商品品类</dt><dd>${esc(x.type+' / '+x.group+' / '+x.category)}</dd></div>${x.fit.length?`<div><dt>适用场景</dt><dd>${esc(x.fit.join('、'))}</dd></div>`:''}</dl></section><section id="detailSpecs"><h3>${hasSpecs?'完整规格':'规格信息'}</h3>${hasSpecs?`<dl class="spec-list">${Object.entries(x.specs).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'<p>原记录未保存可对应到具体型号的参数、材质与尺寸资料。</p>'}</section><section id="detailUsage"><h3>使用与包装</h3><div class="usage-grid"><div><h4>包装内容</h4>${list(x.package||['原记录未注明包装内容，需核对实际销售版本。'])}</div><div><h4>日常使用</h4>${list(x.care||(historical?['按实际型号的说明书确认使用与保养方式。']:x.limits))}</div></div><div class="detail-limit"><h4>购买前确认</h4>${list(historical?['确认实际型号、包装数量、规格与当前价格。']:x.limits)}</div></section><section id="detailPriceSource"><h3>价格依据</h3><dl class="identity-list"><div><dt>价格口径</dt><dd>${caption} · 人民币</dd></div><div><dt>价格区间</dt><dd>${money(x.price)}</dd></div><div><dt>${historical?'原记录日期':'价格日期'}</dt><dd>${esc(x.price.observed_at)}</dd></div>${!historical?`<div><dt>对应规格</dt><dd>${esc(x.price.variant||x.variant)}</dd></div>`:''}</dl><p>${esc(x.price.note||priceExplanation)}</p>${priceEvidence}<details class="detail-sources"><summary>产品资料与说明书</summary>${sources||'<p>原记录未保存产品资料来源或说明书。</p>'}${x.source.checked_at?'<p>产品资料核对于 '+esc(x.source.checked_at)+'。实物测试：未进行；购买时请确认批次、当地售后与销售包装。</p>':'<p>型号、规格与当前价格尚未核验。</p>'}</details></section><div class="detail-action-bar"><button data-favorite="${x.id}" aria-pressed="${favorites.includes(x.id)}">${favorites.includes(x.id)?'♥ 已收藏':'♡ 收藏'}</button><button data-compare="${x.id}" aria-pressed="${compare.includes(x.id)}">${compare.includes(x.id)?'✓ 已对比':'⇄ 对比'}</button><button data-detail-section="detailPriceSource">价格依据 ↓</button><button data-similar class="primary">看同类好物 ↗</button><span class="muted-copy">历史参考价不是当前报价；购买前核对型号与包装。</span></div></div>`;
 }
-function showDetail(id,opener){if(!items.some(x=>x.id===id))return;if($('personalDialog').open)$('personalDialog').close();if($('brandDialog').open)$('brandDialog').close();hideSuggestions();recent=[id,...recent.filter(v=>v!==id)].slice(0,8);storage.set('domyon-recent',recent);renderPersonalSummary();detailId=id;detailOpener=opener;renderDetail();openDialog('detailDialog');$('detailDialog').scrollTop=0;}
+function showDetail(id,opener){if(!items.some(x=>x.id===id))return;if($('personalDialog').open)$('personalDialog').close();if($('brandDialog').open)$('brandDialog').close();hideSuggestions();recent=[id,...recent.filter(v=>v!==id)].slice(0,8);storage.set('domyon-recent',recent);renderPersonalSummary();cloudWrite('recent',recent);detailId=id;detailOpener=opener;renderDetail();openDialog('detailDialog');$('detailDialog').scrollTop=0;}
 function renderCompare(){const xs=compare.map(id=>items.find(x=>x.id===id));if(xs.length<2)return;const fields=[['型号 / 版本',x=>esc(x.model||'待核验')+'<p>'+esc(x.variant)+'</p>'],['价格 / 日期',x=>money(x.price)+'<p>'+esc(priceNote(x.price))+'</p>'],['资料状态',x=>statusHTML(x)],['关键规格',x=>Object.entries(x.specs).map(([k,v])=>'<p>'+esc(k)+'：'+esc(v)+'</p>').join('')||'待核验'],['适用场景',x=>esc(x.fit.join(' / ')||'待核验')],['需要确认',x=>x.limits.map(v=>'<p>'+esc(v)+'</p>').join('')],['原厂来源',x=>x.source.urls.map(s=>'<p><a rel="noopener noreferrer" href="'+esc(safeURL(s.url))+'">'+esc(s.label)+' ↗</a></p>').join('')||'暂无']];
  $('compareContent').innerHTML=`<p class="muted">${comparable(xs)?'同品类对比；仍需核对包装、地区和配件差异。':'所选商品跨品类，规格与价格不能直接用于判断哪件更划算。'} 价格保留各自口径与日期，不把历史区间当作当前成交价。</p><div class="table-wrap"><table class="compare-table"><thead><tr><th scope="col">对比项目</th>${xs.map(x=>'<th scope="col">'+esc(x.product)+'</th>').join('')}</tr></thead><tbody>${fields.map(([label,fn])=>'<tr><th scope="row">'+label+'</th>'+xs.map(x=>'<td>'+fn(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;openDialog('compareDialog');
 }
 function theme(){const isLight=document.documentElement.dataset.theme==='light';$('themeLabel').textContent=isLight?'黑夜':'白昼';$('themeToggle').setAttribute('aria-label',isLight?'切换黑夜主题':'切换白昼主题');$('themeToggle').firstElementChild.textContent=isLight?'☾':'☼';$('entryThemeToggle').textContent=isLight?'☾':'☼';$('entryThemeToggle').setAttribute('aria-label',isLight?'切换黑夜主题':'切换白昼主题');document.querySelector('meta[name=theme-color]').content=isLight?'#f9f6f0':'#090f1b';}
 document.querySelector('.header .brand').addEventListener('click',e=>{e.preventDefault();reset();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('heroTitle').focus({preventScroll:true});});
 $('budgetSelect').insertAdjacentHTML('beforeend',BANDS.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join(''));
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.brandOpen!==undefined)openBrands(d.brandOpen);else if(d.brandChoice)renderBrandProfile(d.brandChoice);else if(d.brandBrowse){$('brandDialog').close();state=initialState();update({brand:d.brandBrowse});scrollCatalog();}else if(d.personalOpen!==undefined)openPersonal();else if(d.suggest){const x=items.find(v=>v.id===Number(d.suggest));if(x){startSearch(x.product);hideSuggestions();scrollCatalog();}}else if(d.value!==undefined){state=initialState();update({valueMode:d.value});scrollCatalog();}else if(d.close)closeDialog(d.close);else if(d.detailSection){$(d.detailSection)?.scrollIntoView({behavior:'smooth',block:'start'});}else if(d.type!==undefined){mobileFiltersOpen=false;update({type:d.type,group:'',category:''});scrollCatalog();}else if(d.openCategories!==undefined){reset();document.dispatchEvent(new CustomEvent('city:categories'));}else if(d.scope)update({scope:d.scope,type:'',group:'',category:''});else if(d.shortcut){state=initialState();mobileFiltersOpen=false;update({scope:d.shortcut});scrollCatalog();}else if(d.detail)showDetail(Number(d.detail),b);else if(d.favorite)toggleFavorite(Number(d.favorite));else if(d.compare)toggleCompare(Number(d.compare));else if(d.reset!==undefined)reset();else if(d.remove){const k=d.remove;update({...{[k]:k==='scope'?'all':k==='history'||k==='personalOnly'?false:k==='max'?null:''},...(k==='type'?{group:'',category:''}:k==='group'?{category:''}:{})});}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.planetOpen!==undefined)openPlanetGoods();else if(d.planetTag!==undefined){planetTag=d.planetTag;renderPlanetGoods();}else if(d.planetSearch){planetSearch(d.planetSearch);}else if(d.similar!==undefined)similarFromDetail();else if(d.brandOpen!==undefined)openBrands(d.brandOpen);else if(d.brandChoice)renderBrandProfile(d.brandChoice);else if(d.brandBrowse){$('brandDialog').close();state=initialState();update({brand:d.brandBrowse});scrollCatalog();}else if(d.personalOpen!==undefined)openPersonal();else if(d.suggest){const x=items.find(v=>v.id===Number(d.suggest));if(x){startSearch(x.product);hideSuggestions();scrollCatalog();}}else if(d.value!==undefined){state=initialState();update({valueMode:d.value});scrollCatalog();}else if(d.close)closeDialog(d.close);else if(d.detailSection){$(d.detailSection)?.scrollIntoView({behavior:'smooth',block:'start'});}else if(d.type!==undefined){mobileFiltersOpen=false;update({type:d.type,group:'',category:''});scrollCatalog();}else if(d.openCategories!==undefined){reset();document.dispatchEvent(new CustomEvent('city:categories'));}else if(d.scope)update({scope:d.scope,type:'',group:'',category:''});else if(d.shortcut){state=initialState();mobileFiltersOpen=false;update({scope:d.shortcut});scrollCatalog();}else if(d.detail)showDetail(Number(d.detail),b);else if(d.favorite)toggleFavorite(Number(d.favorite));else if(d.compare)toggleCompare(Number(d.compare));else if(d.reset!==undefined)reset();else if(d.remove){const k=d.remove;update({...{[k]:k==='scope'?'all':k==='history'||k==='personalOnly'?false:k==='max'?null:''},...(k==='type'?{group:'',category:''}:k==='group'?{category:''}:{})});}});
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();if(composing)return;startSearch($('search').value);hideSuggestions();$('products').scrollIntoView({behavior:'smooth',block:'start'});});
 function queueSearch(){clearTimeout(searchTimer);const q=$('search').value;showSuggestions(q);searchTimer=setTimeout(()=>startSearch(q),160);}
 $('search').addEventListener('compositionstart',()=>{composing=true;clearTimeout(searchTimer);hideSuggestions();});
@@ -105,7 +171,7 @@ $('loadMore').addEventListener('click',()=>{displayedLimit+=24;render();});
 window.addEventListener('resize',()=>{const next=innerWidth<=600;if(next!==compact){compact=next;mobileFiltersOpen=false;render();}});
 $('groupSelect').addEventListener('change',e=>update({group:e.target.value,category:''}));$('categorySelect').addEventListener('change',e=>update({category:e.target.value}));
 for(const [id,k] of [['budgetSelect','budget'],['sortSelect','sort'],['sceneSelect','scene'],['priceKindSelect','priceKind']])$(id).addEventListener('change',e=>update({[k]:e.target.value}));$('includeHistory').addEventListener('change',e=>update({history:e.target.checked}));
-$('personalizeToggle').addEventListener('change',e=>{storage.set('domyon-personalized',e.target.checked);update({personalized:e.target.checked});});
+$('personalizeToggle').addEventListener('change',e=>{storage.set('domyon-personalized',e.target.checked);update({personalized:e.target.checked});cloudWrite('profile',{...preferences,personalized:e.target.checked,effects:storage.get('domyon-effects',true)!==false});});
 $('recommendationInfo').addEventListener('click',()=>openDialog('standardsDialog'));
 document.addEventListener('city:enter',e=>{state=initialState();mobileFiltersOpen=false;update({scope:e.detail?.scope||'all',q:e.detail?.q||'',type:e.detail?.type||''});});
 document.addEventListener('city:discover',()=>{state=initialState();mobileFiltersOpen=false;update({scope:'all'});$('products').scrollIntoView({behavior:'smooth',block:'start'});$('products').focus({preventScroll:true});});
@@ -143,11 +209,11 @@ function fillPersonal(){
  $('personalEffects').checked=storage.get('domyon-effects',true)!==false;$('personalSaved').value='';renderRecent();
 }
 function renderRecent(){const xs=recent.map(id=>items.find(x=>x.id===id)).filter(Boolean);$('recentProducts').innerHTML=xs.length?xs.map(x=>`<button type="button" data-detail="${x.id}"><span>${esc(x.product)}</span><span>↗</span></button>`).join(''):'<p>还没有浏览记录，先去发现一件喜欢的好物。</p>';$('clearRecent').disabled=!xs.length;}
-function openPersonal(){hideSuggestions();fillPersonal();openDialog('personalDialog');}
+function openPersonal(){hideSuggestions();fillPersonal();openDialog('personalDialog');ensureCloudSession();}
 $('recentShortcut').addEventListener('click',()=>{openPersonal();$('recentProducts').scrollIntoView({block:'nearest'});});
-$('personalForm').addEventListener('submit',e=>{e.preventDefault();preferences=normalizePreferences({schema_version:21,legacy_interests:preferences.legacy_interests,nickname:$('personalNickname').value,budget:Number($('personalBudget').value),scene:$('personalScene').value,interests:[...$('personalForm').querySelectorAll('[name=interest]:checked')].map(x=>x.value),accent:$('personalForm').querySelector('[name=accent]:checked')?.value,intensity:$('personalIntensity').value,cosmicTone:$('personalCosmicTone').value});storage.set('domyon-preferences',preferences);storage.set('domyon-effects',$('personalEffects').checked);document.dispatchEvent(new CustomEvent('city:effects',{detail:$('personalEffects').checked}));applyPreferences();update({preferredTypes:preferences.interests});$('personalSaved').value='已保存，新的偏好已生效。';toast('我的星球已更新');});
-$('resetPersonal').addEventListener('click',()=>{preferences=normalizePreferences();storage.set('domyon-preferences',preferences);applyPreferences();update({preferredTypes:[]});fillPersonal();$('personalSaved').value='已恢复默认偏好。';});
-$('clearRecent').addEventListener('click',()=>{recent=[];storage.set('domyon-recent',recent);renderRecent();renderPersonalSummary();});
+$('personalForm').addEventListener('submit',e=>{e.preventDefault();preferences=normalizePreferences({schema_version:21,legacy_interests:preferences.legacy_interests,nickname:$('personalNickname').value,budget:Number($('personalBudget').value),scene:$('personalScene').value,interests:[...$('personalForm').querySelectorAll('[name=interest]:checked')].map(x=>x.value),accent:$('personalForm').querySelector('[name=accent]:checked')?.value,intensity:$('personalIntensity').value,cosmicTone:$('personalCosmicTone').value});storage.set('domyon-preferences',preferences);storage.set('domyon-effects',$('personalEffects').checked);cloudWrite('profile',{...preferences,personalized:storage.get('domyon-personalized',true)!==false,effects:$('personalEffects').checked});document.dispatchEvent(new CustomEvent('city:effects',{detail:$('personalEffects').checked}));applyPreferences();update({preferredTypes:preferences.interests});$('personalSaved').value='已保存，新的偏好已生效。';toast('我的星球已更新');});
+$('resetPersonal').addEventListener('click',()=>{preferences=normalizePreferences();storage.set('domyon-preferences',preferences);cloudWrite('profile',{...preferences,personalized:storage.get('domyon-personalized',true)!==false,effects:storage.get('domyon-effects',true)!==false});applyPreferences();update({preferredTypes:[]});fillPersonal();$('personalSaved').value='已恢复默认偏好。';});
+$('clearRecent').addEventListener('click',()=>{recent=[];storage.set('domyon-recent',recent);renderRecent();renderPersonalSummary();cloudWrite('recent',recent);});
 $('personalDiscover').addEventListener('click',()=>{state=initialState();const types=preferences.interests.length?preferences.interests:[...new Set(items.filter(x=>favorites.includes(x.id)).map(x=>x.type))];update({scope:'documented',max:preferences.budget,scene:preferences.scene,preferredTypes:types,personalOnly:true});scrollCatalog();});
 renderChannels();applyPreferences();theme();render();
 
@@ -155,6 +221,44 @@ function renderBrandTeasers(){
  const groups=brandDirectory(items,brandPicks).filter(b=>b.picks.length).slice(0,4);
  $('brandPicks').innerHTML=groups.map(b=>{const p=b.picks[0],x=items.find(x=>x.id===p.product_id);return `<button class="brand-pick" data-brand-open="${esc(b.key)}"><span class="brand-pick-top">${esc(b.label)}<span aria-hidden="true">↗</span></span><small>${esc(p.category)} · ${x.price.max<=100?'百元优先':'有条件升级'}</small><strong>${esc(x.product)}</strong><p>${esc(p.reason)}</p><span class="brand-pick-price">${money(x.price)}<small>参考价 ${esc(x.price.observed_at)}</small></span></button>`;}).join('');
 }
+// 星球好物：所有展示内容来自配置，代码只负责筛选、跳转与可访问呈现。
+function planetTagButtons(){
+ return planetGoods.tags.map(tag=>`<button type="button" data-planet-tag="${esc(tag)}" aria-pressed="${planetTag===tag}">${esc(tag)}</button>`).join('');
+}
+function planetCard(e){
+ const product=e.product;
+ const image=e.image?`<img class="planet-card-image" src="${esc(e.image)}" alt="${esc(e.imageAlt)}" width="480" height="360" loading="lazy" decoding="async">`:'<div class="planet-card-orb" aria-hidden="true"></div>';
+ const price=product?`<div class="planet-card-price"><strong>${money(product.price)}</strong><small>${product.price.kind==='historical'?'历史参考价 · 原记录':'参考价 · 核对'} ${esc(product.price.observed_at)}</small></div>`:'';
+ const action=e.actionURL?`<a href="${esc(e.actionURL)}" target="_blank" rel="noopener noreferrer">${esc(e.actionLabel||'查看来源')} ↗</a>`:'';
+ const source=e.sourceURL?`<a class="planet-source" href="${esc(e.sourceURL)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceLabel||'核对来源')} · ${esc(e.sourceCheckedAt)} ↗</a>`:'';
+ const evidence=e.platforms.length?`<div class="planet-evidence"><span class="planet-platforms">推荐平台 · ${e.platforms.map(esc).join(' / ')}</span>${source}</div>`:'';
+ const sourceNote=e.sourceNote?`<p class="planet-source-note">${esc(e.sourceNote)}</p>`:'';
+ const go=product?`data-detail="${product.id}"`:`data-planet-search="${esc(e.searchQuery)}"`;
+ return `<article class="planet-card" data-planet-entry="${esc(e.id)}" data-bound="${product?'true':'false'}">${image}<div class="planet-card-top"><span class="planet-badge">${esc(e.badge)}</span><span class="planet-card-collection">${esc(e.collectionTitle)}</span></div><button class="planet-card-title" ${go}>${esc(e.label)}</button><p class="planet-card-note">${esc(e.note)}</p>${price}${evidence}${sourceNote}<div class="planet-card-actions"><button class="primary" ${go}>${product?'看商品详情 ↗':'按名称找一找 ↗'}</button>${action}</div></article>`;
+}
+function renderPlanetGoods(){
+ if(!$('planetGoods')||!planetGoods.valid)return;
+ $('planetEyebrow').textContent=planetGoods.meta.eyebrow||'PLANET PICKS';
+ $('planetSpotlightTitle').textContent=planetGoods.meta.title;
+ $('planetDescription').textContent=planetGoods.meta.subtitle||planetGoods.meta.description;
+ $('planetNote').textContent=[planetGoods.meta.note,planetGoods.meta.sourcePolicy].filter(Boolean).join(' ');
+ $('planetTags').innerHTML=planetTagButtons();
+ const limit=planetGoods.meta.featuredLimit;
+ const home=planetTag==='全部'?featuredPlanetGoods(planetGoods,limit):filterPlanetGoods(planetGoods,planetTag).slice(0,limit);
+ $('planetGoods').innerHTML=home.length?home.map(planetCard).join(''):`<div class="planet-empty">这个标签下暂时没有清单条目。<button data-planet-open>打开完整清单 ↗</button></div>`;
+ $('planetDialogTags').innerHTML=planetTagButtons();
+ const shown=filterPlanetGoods(planetGoods,planetTag);
+ $('planetDialogContent').innerHTML=shown.length?planetGoods.collections.map(c=>{
+  const xs=shown.filter(x=>x.collectionId===c.id);if(!xs.length)return '';
+  return `<section class="planet-collection" data-planet-collection="${esc(c.id)}"><h3>${esc(c.title)}</h3><p>${esc(c.description||c.subtitle)}</p><div class="planet-grid">${xs.map(planetCard).join('')}</div></section>`;
+ }).join(''):'<p class="planet-empty">这个标签下暂时没有清单条目。</p>';
+}
+function openPlanetGoods(){hideSuggestions();renderPlanetGoods();openDialog('planetDialog');}
+function planetSearch(query){if($('planetDialog').open)closeDialog('planetDialog');startSearch(query);scrollCatalog();}
+function similarFromDetail(){const x=items.find(v=>v.id===detailId);if(!x)return;if($('detailDialog').open)closeDialog('detailDialog');state=initialState();mobileFiltersOpen=false;update({type:x.type,group:x.group,category:x.category});scrollCatalog();}
+function updateBackToTop(){const y=window.scrollY||document.documentElement.scrollTop||0;$('backToTop').hidden=y<520;}
+$('backToTop').addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop();
 function openBrands(key=''){
  hideSuggestions();$('brandSearch').value='';selectedBrand=key||brandDirectory(items,brandPicks)[0]?.key||'';renderBrandDirectory();renderBrandProfile(selectedBrand);openDialog('brandDialog');
 }
@@ -169,3 +273,48 @@ function renderBrandProfile(key){
  $('brandProfile').innerHTML=`<div class="brand-profile-head"><h3>${esc(group.label)}</h3><button data-brand-browse="${esc(group.key)}">逛这个品牌的 ${group.count} 件商品 ↗</button></div>${picks||`<div class="brand-empty"><span aria-hidden="true">✧</span><h4>先补全依据，再给你首选。</h4><p>${group.documented?'已有可查资料，但还缺少适合做同类比较的完整候选。':'当前收录主要是历史参考记录，型号、规格和现价仍待核对。'} 暂时无法判断哪件最适合你。</p></div>`}`;
 }
 $('brandSearch').addEventListener('input',renderBrandDirectory);
+
+// —— 云端账号 ——
+const cloudSignInBtn=$('cloudSignIn'),cloudSignOutBtn=$('cloudSignOut'),cloudSyncBtn=$('cloudSyncNow');
+if(cloudSignInBtn)cloudSignInBtn.addEventListener('click',async()=>{
+ cloudBusy=true;setCloudMessage('正在跳转到登录页…');
+ try{
+  const url=await startSignIn();
+  location.assign(url);
+ }catch(e){
+  cloudBusy=false;
+  setCloudMessage('登录未完成：'+(e&&e.message?e.message:'请稍后重试'));
+ }
+});
+if(cloudSignOutBtn)cloudSignOutBtn.addEventListener('click',async()=>{
+ cloudBusy=true;renderCloudPanel();
+ try{await signOut();cloudUser=null;setCloudMessage('已退出登录。数据仍保留在云端，下次登录即可恢复。');}
+ catch(e){setCloudMessage('退出失败：'+(e&&e.message?e.message:'请稍后重试'));}
+ cloudBusy=false;renderCloudPanel();
+});
+if(cloudSyncBtn)cloudSyncBtn.addEventListener('click',async()=>{
+ cloudBusy=true;renderCloudPanel();
+ const done=[];
+ done.push(await cloudWrite('favorites',favorites));
+ done.push(await cloudWrite('recent',recent));
+ done.push(await cloudWrite('profile',{...preferences,personalized:storage.get('domyon-personalized',true)!==false,effects:storage.get('domyon-effects',true)!==false}));
+ cloudBusy=false;
+ if(done.every(Boolean))setCloudMessage('收藏、偏好与浏览记录已同步到云端。');
+ renderCloudPanel();
+});
+// 启动时只在确实带回授权回调的情况下加载云服务，避免普通访问多一次网络请求
+async function cloudBootstrap(){
+ renderCloudPanel();
+ const url=new URL(location.href);
+ if(!url.searchParams.has('code')&&!url.searchParams.has('error'))return;
+ try{
+  const session=await finishSignIn();
+  if(session){
+   cloudUser=session;
+   try{await hydrateFromCloud();setCloudMessage('已登录：'+(cloudOwnerName()||'WorkBuddy 账号')+'，云端数据已恢复。');}
+   catch(e){setCloudMessage('云端数据读取失败：'+(e&&e.message?e.message:'请稍后重试')+'（仍使用本机数据）');}
+  }
+ }catch(e){setCloudMessage('登录未完成：'+(e&&e.message?e.message:'请重新登录'));}
+ renderCloudPanel();
+}
+cloudBootstrap();

@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import {isListed} from '../dist/catalog-core.mjs';
 const DAY='2026-10-11';
+// 构建按发布审核快照判定，保证任意日期重建结果一致；页面运行时仍按真实日期执行 30 天有效期规则。
+const REVIEW_NOW=new Date('2026-10-15T23:10:00+08:00');
 const original=JSON.parse(fs.readFileSync('catalog/legacy-original.json','utf8'));
 const batch=[];
 function entry(id,brand,product,type,group,category,model,variant,specs,fit,limits,url,region='中国大陆',price=null,extra=[]){
@@ -42,7 +44,7 @@ const additions=['ikea-a','ikea-b','sports','tech'].flatMap(name=>{const file=JS
 if(additions.length!==154)throw new Error('Expected exactly 154 newly reviewed products');
 const priorIds=new Set([...original,...batch].map(x=>x.id));
 if(new Set(additions.map(x=>x.id)).size!==154||additions.some(x=>priorIds.has(x.id)))throw new Error('Duplicate addition ID');
-for(const x of additions){if(!isListed(x)||x.review.status!=='documented'||x.price.kind!=='documented')throw new Error('Incomplete addition '+x.id);x.isNew=true;if(purchaseEvidence[x.id])x.purchase=purchaseEvidence[x.id];}
+for(const x of additions){if(!isListed(x,REVIEW_NOW)||x.review.status!=='documented'||x.price.kind!=='documented')throw new Error('Incomplete addition '+x.id);x.isNew=true;if(purchaseEvidence[x.id])x.purchase=purchaseEvidence[x.id];}
 batch.push(...additions);
 const originalIds=new Set(original.map(x=>x.id));
 const byId=new Map(batch.map(x=>[x.id,x]));
@@ -60,11 +62,11 @@ fs.writeFileSync('dist/taxonomy-core.mjs','export const DAILY_TYPES='+JSON.strin
 const categoryTree=Object.fromEntries(dailyTypes.map(type=>[type,Object.fromEntries([...new Set(items.filter(x=>x.type===type).map(x=>x.group))].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(group=>[group,[...new Set(items.filter(x=>x.type===type&&x.group===group).map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'zh-CN'))]))]));
 fs.writeFileSync('catalog/categories.json',JSON.stringify(categoryTree,null,2));
 
-const report={taxonomy_version:21,taxonomy_updated_at:'2026-10-15',reviewed_at:DAY,latest_batch_reviewed_at:'2026-10-14',target_visible_count:1000,price_reviewed_at:priceRefresh.checked_at,original_count:original.length,new_count:batch.filter(x=>x.isNew).length,total_records:items.length,visible_count:items.filter(x=>isListed(x)).length,retained_count:items.filter(x=>x.review.status!=='merged').length,hidden_count:items.filter(x=>x.review.status!=='merged'&&!isListed(x)).length,documented_count:items.filter(x=>x.review.status==='documented').length,pending_count:items.filter(x=>x.review.status==='pending').length,merged_count:1,removed_unsubstantiated_scores:original.length,documented_price_count:items.filter(x=>isListed(x)&&x.price.kind==='documented').length,historical_price_count:items.filter(x=>isListed(x)&&x.price.kind==='historical').length,method:'恢复原目录中有历史参考价的记录，保留原价格日期并明确标注历史；有据精选只收录资料完整且近期价格有来源的商品。尚无价格记录的商品暂不展示。',rejected_candidates:[{model:'3M 1100',reason:'所查美版资料面向职业防护；不直接作为日常消费新品推荐。'},{model:'Nike CW2288-111',reason:'所查网址已重定向至 IO5011-300，型号不符，未将旧款标为已核验。'}]};
+const report={taxonomy_version:21,taxonomy_updated_at:'2026-10-15',reviewed_at:DAY,latest_batch_reviewed_at:'2026-10-14',target_visible_count:1000,price_reviewed_at:priceRefresh.checked_at,original_count:original.length,new_count:batch.filter(x=>x.isNew).length,total_records:items.length,visible_count:items.filter(x=>isListed(x,REVIEW_NOW)).length,retained_count:items.filter(x=>x.review.status!=='merged').length,hidden_count:items.filter(x=>x.review.status!=='merged'&&!isListed(x,REVIEW_NOW)).length,documented_count:items.filter(x=>x.review.status==='documented').length,pending_count:items.filter(x=>x.review.status==='pending').length,merged_count:1,removed_unsubstantiated_scores:original.length,documented_price_count:items.filter(x=>isListed(x,REVIEW_NOW)&&x.price.kind==='documented').length,historical_price_count:items.filter(x=>isListed(x,REVIEW_NOW)&&x.price.kind==='historical').length,method:'恢复原目录中有历史参考价的记录，保留原价格日期并明确标注历史；有据精选只收录资料完整且近期价格有来源的商品。尚无价格记录的商品暂不展示。',rejected_candidates:[{model:'3M 1100',reason:'所查美版资料面向职业防护；不直接作为日常消费新品推荐。'},{model:'Nike CW2288-111',reason:'所查网址已重定向至 IO5011-300，型号不符，未将旧款标为已核验。'}]};
 if(report.visible_count!==1000)throw new Error('Visible catalogue must contain exactly 1000 products');
 fs.writeFileSync('catalog/verified-batch.json',JSON.stringify(batch,null,2));
 fs.writeFileSync('catalog/reviewed-catalog.json',JSON.stringify({meta:report,items},null,2));
-const publicItems=items.filter(x=>isListed(x));
+const publicItems=items.filter(x=>isListed(x,REVIEW_NOW));
 const publicMeta={...report,retained_ids:items.filter(x=>x.review.status!=='merged').map(x=>x.id),aliases:Object.fromEntries(items.filter(x=>x.review.status==='merged').map(x=>[x.id,x.review.aliasOf]))};
 fs.writeFileSync('dist/catalog-data.js','window.CATALOG = '+JSON.stringify({meta:publicMeta,items:publicItems}).replaceAll('<','\\u003c')+';\n');
 fs.writeFileSync('catalog/audit-report.json',JSON.stringify(report,null,2));
@@ -72,3 +74,8 @@ console.log(JSON.stringify(report));
 
 const brandPicks=JSON.parse(fs.readFileSync('catalog/brand-picks.json','utf8'));
 fs.writeFileSync('dist/brand-data.js','window.BRAND_PICKS = '+JSON.stringify(brandPicks).replaceAll('<','\\u003c')+';\n');
+
+// 星球好物只做透传：文案、图片、商品关联全部由可编辑 JSON 提供。
+const planetGoods=JSON.parse(fs.readFileSync('catalog/planet-goods.json','utf8'));
+if(planetGoods.schema_version!==1||!Array.isArray(planetGoods.collections))throw new Error('Invalid planet-goods configuration');
+fs.writeFileSync('dist/planet-goods-data.js','window.PLANET_GOODS = '+JSON.stringify(planetGoods).replaceAll('<','\\u003c')+';\n');

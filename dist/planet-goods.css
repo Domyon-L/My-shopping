@@ -1,0 +1,66 @@
+@charset "UTF-8";
+/* 星球好物：内容全部由 catalog/planet-goods.json 提供，本文件只负责呈现。 */
+.planet-spotlight{margin:34px 0;padding:28px clamp(14px,4vw,42px) 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(115deg,var(--soft),transparent 62%);content-visibility:auto;contain-intrinsic-size:auto 520px}
+.planet-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.planet-section-heading h2{margin:4px 0 6px;font-size:clamp(20px,2.4vw,28px);line-height:1.25;letter-spacing:.02em}
+.planet-section-heading p{margin:0;color:var(--muted);max-width:68ch}
+.planet-section-heading .eyebrow,.planet-eyebrow{font:600 10px/1.4 var(--font-mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.planet-explore{min-height:40px;padding:8px 16px;border-color:var(--accent);background:var(--accent-dark)}
+.planet-tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.planet-tags button{min-height:36px;padding:6px 14px;border-radius:999px;font-size:13px}
+.planet-tags button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-dark);color:var(--ink);font-weight:600}
+.planet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.planet-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);transition:transform .18s var(--ease-out),border-color .18s var(--ease-out)}
+.planet-card:hover,.planet-card:focus-within{border-color:var(--accent);transform:translateY(-2px)}
+.planet-card[data-bound=false]{border-style:dashed}
+.planet-card-image{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:var(--raised)}
+.planet-card-orb{width:100%;height:74px;border-radius:9px;background:radial-gradient(circle at 30% 45%,var(--accent-dark),transparent 58%);border:1px solid var(--line)}
+.planet-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.planet-card-title{appearance:none;border:0;background:transparent;padding:0;text-align:left;font-size:16px;font-weight:650;line-height:1.45;color:var(--ink)}
+.planet-card-title:hover{background:transparent;color:var(--accent)}
+.planet-badge{padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--muted);white-space:nowrap}
+.planet-card-collection{font-size:12px;color:var(--accent)}
+.planet-card-note{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+.planet-evidence{display:flex;flex-direction:column;gap:4px;font-size:11px;line-height:1.5}
+.planet-platforms{color:var(--accent);font-weight:600}
+.planet-source{color:var(--accent);overflow-wrap:anywhere}
+.planet-source:hover{text-decoration:underline}
+.planet-source-note{margin:0;font-size:11px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.planet-card-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.planet-card-price strong{font-size:19px;letter-spacing:.01em;color:var(--ink)}
+.planet-card-price small{font-size:11px;color:var(--muted)}
+.planet-card-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.planet-card-actions button,.planet-card-actions a{min-height:36px;padding:6px 12px;border-radius:8px;font-size:13px}
+.planet-card-actions .primary{border-color:var(--accent);background:var(--accent-dark);color:var(--ink);font-weight:600}
+.planet-note{margin:14px 0 0;font-size:12px;color:var(--muted)}
+.planet-dialog{width:min(920px,calc(100vw - 28px));max-height:min(86dvh,820px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto;box-shadow:var(--shadow)}
+.planet-dialog::backdrop{background:#03060cbb;backdrop-filter:blur(4px)}
+.planet-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.planet-dialog-head h2{margin:3px 0 0;font-size:20px}
+.planet-dialog-head button{min-width:40px;min-height:40px}
+.planet-dialog-body{padding:18px 20px 24px}
+.planet-dialog-body .planet-tags{margin-bottom:20px}
+.planet-collection{margin:0 0 26px}
+.planet-collection:last-child{margin-bottom:0}
+.planet-collection h3{margin:0 0 4px;font-size:18px}
+.planet-collection>p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.planet-collection .planet-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.planet-empty{padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30% 45%,var(--accent-dark),transparent 62%)}
+@media(max-width:600px){
+ .planet-spotlight{margin:24px 0;padding:22px 12px;content-visibility:visible}
+ .planet-section-heading{align-items:flex-start}
+ .planet-section-heading h2{font-size:20px}
+ .planet-tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-inline:-12px;padding-inline:12px}
+ .planet-tags::-webkit-scrollbar{display:none}
+ .planet-tags button{flex:0 0 auto}
+ .planet-grid,.planet-collection .planet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .planet-card{padding:12px;gap:8px;border-radius:11px}
+ .planet-card-orb{height:54px}
+ .planet-card-title{font-size:14px}
+ .planet-card-note{font-size:12px}
+ .planet-card-actions button,.planet-card-actions a{width:100%}
+ .planet-dialog{width:calc(100vw - 16px);max-height:90dvh;border-radius:12px}
+ .planet-dialog-head,.planet-dialog-body{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){.planet-card{transition:none}.planet-card:hover,.planet-card:focus-within{transform:none}}

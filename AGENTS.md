@@ -19,6 +19,7 @@
 - Keep the Big Dipper's seven-star bowl and handle, and Aries' principal-star arc, as subtle connected sky elements on the outer entrance and passage only. Use responsive placements away from the central gate. Preserve each outline as a group while drifting or zooming; avoid explanatory labels or a ram illustration.
 
 - Generic discovery (phone dock / companion) and the shopping brand return the complete eligible catalog. Only explicitly labelled curated scopes apply the documented-only filter. Keep navigation active state aligned with the displayed scope.
+- Planet goods recommendations must carry a verified source date and recommended purchase platforms from `catalog/planet-goods.json`: body/skincare prefers JD then Taobao; clothing/wearables prefers Pinduoduo then Taobao; electronics/electrical components prefers Pinduoduo then JD. Never invent prices, store links, ratings or physical testing claims; mark unverified SKU matches explicitly.
 
 ## Update requested 2026-10-14
 - Keep the whole eligible catalog. The default browser view sorts <=100 CNY upper-bound prices before the 100–120 band and the rest; evidence tiers remain intact inside each band. Historical entries are browsing references, not verified quality recommendations.
