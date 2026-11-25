@@ -1,6 +1,6 @@
 # 精品之城 · Domyon 好物引力
 
-公网网站：https://shopping.ldomyon69.chatgpt.site
+公网网站：https://boutique-city.app.workbuddy.host/?sharecode=6PUVXM52U2
 
 公开源码仓库：https://github.com/Domyon-L/My-shopping
 
