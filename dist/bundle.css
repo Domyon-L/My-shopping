@@ -820,10 +820,31 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
 @media print{#backToTop,.detail-action-bar{display:none!important}}
 /* shop-refresh.css */
 
-/* Shop refresh: homepage density, header category menu, card photos and
-   a more obvious entry/skip. Loaded last in the bundle so these rules win
-   on equal specificity. Desktop density is scoped to >=901px; phones keep
-   their own layout. */
+/* Shop refresh: homepage density, header category menu, card photos,
+   premium finish and a more obvious entry/skip. Loaded last in the bundle
+   so these rules win on equal specificity. Desktop density is scoped to
+   >=901px; phones keep their own layout. System font stacks only — no
+   external fonts or CDN assets. */
+
+/* ---- Premium tokens: one restrained champagne-gold accent ---- */
+:root {
+  --gold: #d2a95f;
+  --gold-strong: #e3c07e;
+  --gold-ink: #241a08;
+  --gold-line: rgba(210, 169, 95, 0.45);
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  --radius-card: 18px;
+  --shadow-card: 0 1px 2px rgba(2, 6, 20, 0.25), 0 10px 28px rgba(2, 6, 20, 0.28);
+  --shadow-lift: 0 2px 4px rgba(2, 6, 20, 0.28), 0 18px 44px rgba(2, 6, 20, 0.38);
+}
+html[data-theme="light"] {
+  --gold: #8a6d2e;
+  --gold-strong: #a5853a;
+  --gold-ink: #ffffff;
+  --gold-line: rgba(138, 109, 46, 0.45);
+  --shadow-card: 0 1px 2px rgba(48, 82, 102, 0.1), 0 10px 26px rgba(48, 82, 102, 0.12);
+  --shadow-lift: 0 2px 6px rgba(48, 82, 102, 0.14), 0 18px 40px rgba(48, 82, 102, 0.18);
+}
 
 /* A section with no content must not leave a blank area. JS toggles the
    hidden attribute; this makes sure author styles cannot override it. */
@@ -833,50 +854,106 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   display: none !important;
 }
 
-/* ---- Homepage density (desktop) ---- */
-@media (min-width: 901px) {
-  .hero.shop-banner {
-    min-height: 196px;
-    padding: 16px 28px;
-  }
-  .hero {
-    height: auto;
-  }
-  .shop-banner h1 {
-    font-size: clamp(26px, 2.2vw, 34px);
-    margin: 8px 0 6px;
-  }
-  .hero-copy > p {
-    margin: 0 0 10px;
-  }
-  .shop-banner .hero-shortcuts {
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .shop-banner .hero-shortcuts button {
-    min-height: 38px;
-    padding: 8px 14px;
-  }
-  .personal-dashboard {
-    padding: 13px 20px;
-    margin-top: 12px;
-  }
-  .value-spotlight {
-    margin-top: 14px;
-  }
-  .brand-spotlight,
-  .planet-spotlight {
-    margin-top: 18px;
+/* ---- Premium typography: editorial wordmark, display headlines ---- */
+.brand span {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.entry-content h1 {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+}
+.shop-banner h1 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  line-height: 1.28;
+}
+.value-heading h2,
+.brand-section-heading h2,
+.planet-section-heading h2,
+.browse-heading h2 {
+  letter-spacing: 0.02em;
+}
+.eyebrow {
+  letter-spacing: 0.18em;
+}
+
+/* ---- Gold accent: primary actions and prices only ---- */
+.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.product-price strong {
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.product-price .reference-label,
+.product-price .price-date {
+  color: var(--muted);
+  font-size: 11px;
+}
+.pick-price {
+  color: var(--gold);
+}
+.value-pick small,
+.brand-pick small {
+  color: var(--muted);
+}
+.category-nav button[aria-pressed="true"],
+.scope-tabs button[aria-pressed="true"] {
+  color: var(--gold);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---- Refined cards: soft border, quiet shadow, hover lift ---- */
+.product-row.product-card,
+.value-pick,
+.brand-pick,
+.planet-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out),
+    border-color 0.25s ease;
+}
+@media (hover: hover) {
+  .product-row.product-card:hover,
+  .value-pick:hover,
+  .brand-pick:hover,
+  .planet-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-line);
+    box-shadow: var(--shadow-lift);
   }
 }
 
 /* ---- Header category menu (desktop) ---- */
+/* Explicit desktop visibility: the button is a labelled top-bar control
+   at >=901px. It opens the dropdown menu, not the sidebar. */
+@media (min-width: 901px) {
+  .header .category-menu-wrap {
+    display: block;
+  }
+  .header .category-menu-button {
+    display: inline-flex;
+    visibility: visible;
+  }
+}
 .category-menu-wrap {
   position: relative;
   flex: none;
 }
 .category-menu-button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 44px;
@@ -885,12 +962,17 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   border: 1px solid var(--line);
   border-radius: 99px;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
   font-size: 14px;
   cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 .category-menu-button:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-color: var(--gold-line);
+}
+.category-menu-button[aria-expanded="true"] {
+  border-color: var(--gold-line);
+  color: var(--gold);
 }
 .category-menu-button .menu-caret {
   font-size: 11px;
@@ -910,6 +992,19 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   box-shadow: 0 16px 40px rgba(2, 6, 20, 0.35);
   z-index: 70;
 }
+.category-menu:not([hidden]) {
+  animation: menu-in 0.2s var(--ease-out);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .category-menu button {
   display: flex;
   width: 100%;
@@ -920,14 +1015,14 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font-size: 14px;
   text-align: left;
   cursor: pointer;
 }
 .category-menu button:hover,
 .category-menu button:focus-visible {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
   outline: none;
 }
 .category-menu button small {
@@ -935,7 +1030,7 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   font-size: 12px;
 }
 .category-menu button[aria-pressed="true"] {
-  color: var(--accent);
+  color: var(--gold);
   font-weight: 700;
 }
 @media (max-width: 900px) {
@@ -944,11 +1039,120 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   }
 }
 
-/* ---- Obvious entry / skip ---- */
+/* ---- Crisp premium header ---- */
+.header .search {
+  border-radius: 12px;
+}
+.header .search:focus-within {
+  border-color: var(--gold-line);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
+/* ---- Homepage density (desktop) ---- */
+/* The value row is first in <main>, so the first product cards sit
+   directly under the header. The hero follows as a compact banner. */
+@media (min-width: 901px) {
+  .value-spotlight {
+    margin-top: 0;
+  }
+  .value-spotlight .value-heading {
+    margin-bottom: 12px;
+  }
+  .value-spotlight .value-heading h2 {
+    font-size: 22px;
+  }
+  .value-picks {
+    gap: 14px;
+  }
+  .value-pick {
+    padding: 18px;
+  }
+  .hero.shop-banner {
+    min-height: 0;
+    padding: 18px 28px;
+    margin-top: 26px;
+    grid-template-columns: minmax(0, 1.7fr) minmax(200px, 1fr);
+  }
+  .market-visual {
+    min-height: 150px;
+  }
+  .market-bag {
+    width: 118px;
+    height: 132px;
+  }
+  .market-bag img {
+    width: 64px;
+    height: 64px;
+  }
+  .market-orbit > span {
+    width: 42px;
+    height: 42px;
+  }
+  .shop-banner h1 {
+    font-size: clamp(30px, 2.6vw, 40px);
+    line-height: 1.25;
+    margin: 10px 0 8px;
+  }
+  .hero-copy > p {
+    margin: 0 0 12px;
+  }
+  .shop-banner .hero-shortcuts {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .shop-banner .hero-shortcuts button {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .personal-dashboard {
+    padding: 12px 18px;
+    margin-top: 18px;
+    gap: 14px;
+  }
+  .personal-orb {
+    flex-basis: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+  .personal-greeting h2 {
+    font-size: 18px;
+  }
+  .personal-greeting p {
+    font-size: 12px;
+  }
+  .personal-actions button {
+    min-height: 38px;
+  }
+  .brand-spotlight,
+  .planet-spotlight,
+  .browse {
+    margin-top: 26px;
+  }
+}
+
+/* ---- Obvious entry / skip, premium hierarchy ---- */
 .entry-search #enterCity {
   min-height: 58px;
   padding: 12px 28px;
   font-size: 17px;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+#portalDialog[open] {
+  animation: portal-in 0.35s var(--ease-out);
+}
+@keyframes portal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 #portalDialog .portal-controls #portalSkip {
   min-height: 52px;
@@ -956,4 +1160,30 @@ html[data-theme=light] .planet-card-orb{background:radial-gradient(circle at 30%
   font-size: 17px;
   font-weight: 700;
   border-radius: 12px;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+#portalDialog .portal-controls #portalCancel {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+#portalDialog .portal-controls #portalCancel:hover {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* ---- Reduced motion: no entrance, menu or lift animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  #portalDialog[open],
+  .category-menu:not([hidden]) {
+    animation: none;
+  }
+  .product-row.product-card,
+  .value-pick,
+  .brand-pick,
+  .planet-card {
+    transition: none;
+  }
 }

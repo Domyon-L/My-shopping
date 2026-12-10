@@ -12,7 +12,7 @@ let shopping=false;
 const entry=$('entryScreen'),storefront=$('storefront');
 storefront.inert=true;entry.inert=false;
 function enterShop(selection={}){save('domyon-visited',true);shopping=true;entry.hidden=true;entry.inert=true;storefront.hidden=false;storefront.inert=false;document.body.classList.add('shop-active');petWrap.hidden=true;petPanel.hidden=true;emit('city:enter',selection);sizeSky();syncEffects();window.scrollTo({top:0,behavior:'instant'});$('heroTitle').focus({preventScroll:true});if(!mobile())openRail(false);}
-function returnToEntry(){shopping=false;closeRail(false);document.querySelectorAll('dialog[open]').forEach(d=>d.close());storefront.hidden=true;storefront.inert=true;entry.hidden=false;entry.inert=false;document.body.classList.remove('shop-active');petWrap.hidden=read('domyon-pet-hidden',false)===true;petPanel.hidden=true;sizeSky();syncEffects();window.scrollTo({top:0,behavior:'instant'});$('entrySearch').focus({preventScroll:true});}
+function returnToEntry(){cancelEntryTimer();shopping=false;closeRail(false);document.querySelectorAll('dialog[open]').forEach(d=>d.close());storefront.hidden=true;storefront.inert=true;entry.hidden=false;entry.inert=false;document.body.classList.remove('shop-active');petWrap.hidden=read('domyon-pet-hidden',false)===true;petPanel.hidden=true;sizeSky();syncEffects();window.scrollTo({top:0,behavior:'instant'});$('entrySearch').focus({preventScroll:true});}
 const scrollToCatalog=()=>{$('products').scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});$('products').focus({preventScroll:true});};
 
 // A native modal keeps the transition above product-detail dialogs, with focus containment.
@@ -35,7 +35,28 @@ function finishPortal(){const action=portalAction;if(!action||!portal.open){clea
 function startPortal(action){if(portal.open)return;portalAction=action;portalOpener=document.activeElement;activeDuration=preferredDuration;portal.style.setProperty('--portal-duration',activeDuration+'ms');portal.style.setProperty('--portal-arrival-duration',Math.round(activeDuration*.16)+'ms');portal.style.setProperty('--portal-arrival-delay',Math.round(activeDuration*.84)+'ms');portal.showModal();syncEffects();portalStart=performance.now();portal.classList.add('travelling');portalTimer=setTimeout(finishPortal,activeDuration);drawTunnel();}
 portal.addEventListener('close',()=>{if(!portal.open){cleanupPortal(!!portalAction);syncEffects();}});portal.addEventListener('cancel',cancelPortal);
 $('portalSkip').addEventListener('click',finishPortal);$('portalCancel').addEventListener('click',cancelPortal);
-function beginEntry(selection={}){if(shopping)return;startPortal(()=>enterShop(selection));}
+// First visits auto-advance: after the entry animation's own duration, open
+// the passage on the visitor's behalf. Any interaction with the gate, or
+// entering through any control, cancels it. Returning visitors never arm it.
+let entryTimer=0;
+function cancelEntryTimer(){if(entryTimer){clearTimeout(entryTimer);entryTimer=0;}}
+function armEntryTimer(){
+ if(shopping||read('domyon-visited',false)===true)return;
+ cancelEntryTimer();
+ entryTimer=setTimeout(()=>{
+  entryTimer=0;
+  if(shopping||portal.open||document.hidden||document.querySelector('dialog[open]'))return;
+  beginEntry();
+ },preferredDuration);
+}
+function beginEntry(selection={}){if(shopping)return;cancelEntryTimer();startPortal(()=>enterShop(selection));}
+entry.addEventListener('pointerdown',cancelEntryTimer,true);
+entry.addEventListener('keydown',cancelEntryTimer,true);
+entry.addEventListener('focusin',cancelEntryTimer,true);
+entry.addEventListener('focus',cancelEntryTimer,true);
+entry.addEventListener('input',cancelEntryTimer,true);
+entry.addEventListener('click',cancelEntryTimer,true);
+durationInput.addEventListener('input',cancelEntryTimer);
 $('entrySearchForm').addEventListener('submit',e=>{e.preventDefault();beginEntry({q:$('entrySearch').value.trim()});});
 $('entryBrowse').addEventListener('click',()=>beginEntry());$('entryFavorites').addEventListener('click',()=>beginEntry({scope:'favorites'}));
 $('entryChannels').addEventListener('click',e=>{const button=e.target.closest('[data-entry-type]');if(button)beginEntry({type:button.dataset.entryType});});
@@ -201,3 +222,4 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 // Returning visitors skip the star gate and go straight to the shop.
 // First visits still show the gate; "返回入口" brings it back any time.
 if(read('domyon-visited',false)===true&&!shopping)enterShop();
+armEntryTimer();
