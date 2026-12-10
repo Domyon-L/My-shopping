@@ -50,18 +50,33 @@ test('empty favorites have no misleading classifications; sidebar reset opens po
  }finally{b.dom.window.close();}
 });
 
-test('product previews are consistently absent on every catalog page and in details',()=>{
+test('product cards show merchant photos only where the catalog has one, and details stay imageless',()=>{
  const b=boot();try{
-  const {$,w,click}=b,seen=new Set(),pages=Math.ceil(w.CATALOG.items.length/24);
+  const {$,w,click}=b,seen=new Set(),pages=Math.ceil(w.CATALOG.items.length/24),withPhoto=new Set();
   assert.equal(w.CATALOG.items.length,1000);assert.equal(pages,42);
   for(let i=0;i<pages;i++){
-   assert.equal(w.document.querySelectorAll('#products img,.product-picture,.media-fallback').length,0);
+   for(const card of w.document.querySelectorAll('#products .product-card')){
+    const x=w.CATALOG.items.find(v=>v.id===Number(card.dataset.product));
+    const imgs=card.querySelectorAll('.product-picture img');
+    if(x.image_source){
+     assert.equal(imgs.length,1);
+     assert(imgs[0].src.startsWith('https://'));
+     assert.equal(imgs[0].getAttribute('loading'),'lazy');
+     assert.equal(imgs[0].getAttribute('decoding'),'async');
+     withPhoto.add(x.id);
+    }else{
+     assert.equal(card.querySelectorAll('img,.product-picture,.media-fallback').length,0);
+    }
+   }
    for(const row of w.document.querySelectorAll('#products [data-product]')){assert(!seen.has(Number(row.dataset.product)));seen.add(Number(row.dataset.product));}
    assert.equal($('#nextPage').disabled,i===pages-1);
    if(i<pages-1)click('#nextPage');
   }
   assert.equal(seen.size,w.CATALOG.items.length);
+  assert.equal(withPhoto.size,w.CATALOG.items.filter(x=>x.image_source).length);
   click('#reset');$('#search').value='SAMLA';$('#searchForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));click('[data-detail="683"]');
+  assert.equal($('#detailContent').querySelectorAll('img').length,0);
+  click('[data-close="detailDialog"]');$('#search').value='凝胶中性墨水圆珠笔芯';$('#searchForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));click('[data-detail="2135"]');
   assert.equal($('#detailContent').querySelectorAll('img').length,0);
   assert.deepEqual(b.errors,[]);
  }finally{b.dom.window.close();}

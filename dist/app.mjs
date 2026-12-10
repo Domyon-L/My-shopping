@@ -100,6 +100,25 @@ function closeDialog(id){$(id).close();}
 function priceNote(p){return p.kind==='historical'?`历史参考价 · 原记录 ${p.observed_at}`:`参考价 · 核对于 ${p.observed_at}`;}
 function statusHTML(x){return x.review.status==='documented'?'<span class="evidence">● 资料已核验<small>'+esc(x.source.region)+'</small></span>':'<span class="evidence pending">◌ 待核验<small>缺少型号或来源证据</small></span>';}
 function categories(nav){const focused=document.activeElement?.closest('#categories [data-type]'),keep=focused?focused.dataset.type:null;$('categories').innerHTML=nav.types.map(({value:type,count})=>`<button data-type="${esc(type)}" aria-pressed="${state.type===type}" ${count?'':'disabled'} class="channel"><span class="channel-icon">${icon(type)}</span><b>${type||'全部分类'}</b><small>${count}</small></button>`).join('');$('channelCount').textContent=nav.types.filter(x=>x.value).length;if(keep!==null)[...$('categories').querySelectorAll('[data-type]')].find(b=>b.dataset.type===keep)?.focus({preventScroll:true});}
+// Header category menu: the same navigation counts as the rail, always
+// visible in the top bar (desktop). It uses data-menu-type (not data-type)
+// so it never shadows the rail's buttons for [data-type] lookups.
+function renderCategoryMenu(nav){
+ const menu=$('categoryMenu');if(!menu)return;
+ menu.innerHTML=nav.types.map(({value,count})=>`<button type="button" data-menu-type="${esc(value)}" aria-pressed="${state.type===value}"><span>${esc(value||'全部好物')}</span><small>${count} 件</small></button>`).join('');
+}
+function closeCategoryMenu(focus=false){const menu=$('categoryMenu'),button=$('categoryMenuButton');if(!menu||menu.hidden)return;menu.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus();}
+$('categoryMenuButton').addEventListener('click',e=>{e.stopPropagation();const menu=$('categoryMenu'),open=menu.hidden;menu.hidden=!open;$('categoryMenuButton').setAttribute('aria-expanded',String(open));if(open)menu.querySelector('button')?.focus();});
+$('categoryMenu').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-menu-type]');
+ if(!b)return;
+ closeCategoryMenu();
+ mobileFiltersOpen=false;
+ update({type:b.dataset.menuType,group:'',category:''});
+ scrollCatalog();
+});
+document.addEventListener('click',e=>{const menu=$('categoryMenu');if(menu&&!menu.hidden&&!e.target.closest('.category-menu-wrap'))closeCategoryMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCategoryMenu();});
 function options(id,values,first,value){const selectedMissing=value&&!values.some(x=>x.value===value);$(id).innerHTML=`<option value="">${first}</option>`+values.map(v=>`<option value="${esc(v.value)}">${esc(v.value)} · ${v.count}</option>`).join('')+(selectedMissing?`<option value="${esc(value)}" disabled>${esc(value)} · 0</option>`:'');$(id).value=value;$(id).disabled=!values.length;}
 function taxonomy(nav){options('groupSelect',nav.groups,'全部分组',state.group);options('categorySelect',nav.categories,'全部品类',state.category);}
 function chips(){const active=[];if(state.max!==null)active.push(['max',state.max+' 元以内']);if(state.valueMode)active.push(['valueMode',state.valueMode==='hundred'?'100 元以内':'值得加预算 · 100–300 元']);if(state.personalOnly)active.push(['personalOnly','我的兴趣']);for(const [key,label] of [['brand',state.brand?brandDirectory(items,brandPicks).find(b=>b.key===state.brand)?.label||state.brand:''],['q',state.q?`搜索：${state.q}`:''],['type',state.type],['group',state.group],['category',state.category],['budget',BANDS.find(b=>b[0]===state.budget)?.[1]],['scene',state.scene],['priceKind',({'documented':'近期标价','historical':'历史参考','unknown':'尚未核价'})[state.priceKind]],['history',state.history&&(state.budget||parseSearch(state.q).max!==null||state.sort.startsWith('price-'))?'含历史参考价':'']])if(state[key]&&label)active.push([key,label]);if(state.scope!=='all')active.push(['scope',({documented:'有据精选',new:'本次新品',pending:'待核验',favorites:'我的收藏'})[state.scope]]);$('activeChips').innerHTML=active.map(([k,v])=>`<button data-remove="${k}" aria-label="移除${esc(v)}筛选">${esc(v)}<span>×</span></button>`).join('');$('reset').hidden=!active.length;}
@@ -108,14 +127,18 @@ function row(x){
  const specs=Object.values(x.specs).slice(0,2).join(' · ');
  const why=upgradeReason(x),over=x.price.max>100;
  const note=over?`<div class="purchase-note ${why?'upgrade':''}"><b>${why?'为什么值得加预算':'加预算前，先确认'}</b>${esc(why||'型号和质量资料尚未核验，暂不建议为它加预算。')}</div>`:x.purchase?.value?`<div class="purchase-note"><b>百元实用之选</b>${esc(x.purchase.value)}</div>`:'';
- return `<article class="product-row product-card ${x.price.min!==x.price.max?'price-range':''}" data-product="${x.id}"><div class="card-utility"><button data-favorite="${x.id}" aria-label="${favorites.includes(x.id)?'取消收藏':'收藏'}${esc(x.product)}" aria-pressed="${favorites.includes(x.id)}">${favorites.includes(x.id)?'♥':'♡'}</button></div><div class="card-content"><div class="product-brand"><span class="brand-name">${esc(x.brand)}</span>${x.isNew?'<span class="new-badge">本次上新</span>':''}</div><button class="product-title" data-detail="${x.id}">${esc(x.product)}</button><div class="product-sub">${esc(x.type)} / ${esc(x.category)}</div>${specs?`<div class="product-specs">${esc(specs)}</div>`:''}<div class="card-price-line"><div class="product-price"><small class="reference-label">${historical?'历史参考价':'参考价'}</small><strong>${money(x.price)}</strong><small class="price-date">${historical?'原记录':'核对'} ${esc(x.price.observed_at)}</small></div></div>${note}<div class="product-operations"><button data-detail="${x.id}" class="card-detail">查看详情 <span aria-hidden="true">↗</span></button></div><div class="card-bottom"><span>${historical?'当前报价待核对':'价格来源可查'}</span><button data-compare="${x.id}" class="card-compare" aria-label="${compare.includes(x.id)?'移出对比':'加入对比'}${esc(x.product)}" aria-pressed="${compare.includes(x.id)}">${compare.includes(x.id)?'✓ 已对比':'⇄ 对比'}</button></div></div></article>`;
+ // Merchant photos only: image_source is a {url,label,checked_at} record on
+ // the 20 MUJI items. No photo, no picture tile (never a placeholder).
+ const imageURL=safeURL(typeof x.image_source==='string'?x.image_source:x.image_source?.url);
+ const picture=imageURL?`<div class="product-picture has-photo"><div class="media-fallback">${icon(x.type)}</div><img src="${esc(imageURL)}" alt="${esc(x.product)}" loading="lazy" decoding="async"></div>`:'';
+ return `<article class="product-row product-card ${x.price.min!==x.price.max?'price-range':''}" data-product="${x.id}">${picture}<div class="card-utility"><button data-favorite="${x.id}" aria-label="${favorites.includes(x.id)?'取消收藏':'收藏'}${esc(x.product)}" aria-pressed="${favorites.includes(x.id)}">${favorites.includes(x.id)?'♥':'♡'}</button></div><div class="card-content"><div class="product-brand"><span class="brand-name">${esc(x.brand)}</span>${x.isNew?'<span class="new-badge">本次上新</span>':''}</div><button class="product-title" data-detail="${x.id}">${esc(x.product)}</button><div class="product-sub">${esc(x.type)} / ${esc(x.category)}</div>${specs?`<div class="product-specs">${esc(specs)}</div>`:''}<div class="card-price-line"><div class="product-price"><small class="reference-label">${historical?'历史参考价':'参考价'}</small><strong>${money(x.price)}</strong><small class="price-date">${historical?'原记录':'核对'} ${esc(x.price.observed_at)}</small></div></div>${note}<div class="product-operations"><button data-detail="${x.id}" class="card-detail">查看详情 <span aria-hidden="true">↗</span></button></div><div class="card-bottom"><span>${historical?'当前报价待核对':'价格来源可查'}</span><button data-compare="${x.id}" class="card-compare" aria-label="${compare.includes(x.id)?'移出对比':'加入对比'}${esc(x.product)}" aria-pressed="${compare.includes(x.id)}">${compare.includes(x.id)?'✓ 已对比':'⇄ 对比'}</button></div></div></article>`;
 }
 function render(){
   results=filterCatalog(items,state,favorites);const totalPages=Math.max(1,Math.ceil(results.length/24));state.page=Math.min(Math.max(1,state.page),totalPages);
   filterDisclosure();const filterCount=['group','category','budget','scene','priceKind'].filter(k=>state[k]).length;$('filterBadge').textContent=filterCount||'';$('filterBadge').hidden=!filterCount;
   $('search').value=state.q;$('clearSearch').hidden=!state.q;$('budgetSelect').value=state.budget;$('sortSelect').value=state.sort;$('sceneSelect').value=state.scene;$('priceKindSelect').value=state.priceKind;$('includeHistory').checked=state.history;
   $('sortSelect').querySelector('[value="recommended"]').textContent=parseSearch(state.q).q?'相关度优先':'百元优先 · 多样发现';
-  const nav=catalogNavigation(items,state,favorites);categories(nav);taxonomy(nav);chips();$('personalizeToggle').checked=state.personalized;
+  const nav=catalogNavigation(items,state,favorites);categories(nav);renderCategoryMenu(nav);taxonomy(nav);chips();$('personalizeToggle').checked=state.personalized;
   document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===state.scope)));
   document.querySelectorAll('[data-mobile]').forEach(b=>b.setAttribute('aria-current',(state.scope==='favorites'?b.dataset.mobile==='favorites':b.dataset.mobile==='discover')?'page':'false'));
   $('breadcrumb').textContent=[state.type||'全部分类',state.group,state.category].filter(Boolean).join(' / ');
@@ -192,6 +215,16 @@ $('search').addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!$('searchSug
 $('searchSuggestions').addEventListener('keydown',e=>{const buttons=[...$('searchSuggestions').querySelectorAll('button')],i=buttons.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();buttons[(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}if(e.key==='Escape'){hideSuggestions();$('search').focus();}});
 document.addEventListener('pointerdown',e=>{if(!$('searchForm').contains(e.target))hideSuggestions();});
 $('searchForm').addEventListener('focusout',e=>{if(!$('searchForm').contains(e.relatedTarget))hideSuggestions();});
+// A merchant photo that fails to load falls back to the type icon instead
+// of a broken-image tile; the card keeps its layout.
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!img||img.tagName!=='IMG')return;
+ const picture=img.closest('.product-picture');
+ if(!picture)return;
+ img.remove();
+ picture.classList.remove('has-photo');
+},true);
 function applyPreferences(){document.documentElement.dataset.accent=preferences.accent;document.documentElement.dataset.intensity=preferences.intensity;document.documentElement.dataset.cosmicTone=preferences.cosmicTone;document.dispatchEvent(new CustomEvent('city:preferences',{detail:preferences}));}
 function renderPersonalSummary(){
  $('personalGreeting').textContent=(preferences.nickname||'好物探索家')+'，欢迎回来。';
@@ -199,8 +232,13 @@ function renderPersonalSummary(){
  $('personalSummary').textContent=preferences.budget+' 元预算 · '+interests+(preferences.scene?' · '+preferences.scene:'');$('recentCount').textContent=recent.length;
 }
 function renderValuePicks(){
- const xs=filterCatalog(items,{...initialState(),scope:'documented',max:100},favorites).slice(0,3);
- $('valuePicks').innerHTML=xs.map(x=>`<button class="value-pick" data-detail="${x.id}"><span class="pick-label">¥100 以内 · 公开资料可查</span><strong>${esc(x.product)}</strong><p>${esc(x.purchase?.value||Object.values(x.specs).slice(0,2).join(' · '))}</p><span class="pick-price">${money(x.price)} <span aria-hidden="true">↗</span></span><small>参考价 ${esc(x.price.observed_at)} · 库存另核对</small></button>`).join('');
+ // Documented prices expire after 30 days, so the documented-only pool can
+ // be empty; fall back to the same 100-yuan channel the homepage button
+ // opens, which includes dated historical references (labelled as such).
+ // Evidence-tier ranking still puts freshly verified items first.
+ const xs=filterCatalog(items,{...initialState(),valueMode:'hundred'},favorites).slice(0,3);
+ const section=$('valuePicks').closest('section');if(section)section.hidden=!xs.length;
+ $('valuePicks').innerHTML=xs.map(x=>{const historical=x.price.kind==='historical';return `<button class="value-pick" data-detail="${x.id}"><span class="pick-label">${historical?'¥100 以内 · 历史参考价':'¥100 以内 · 公开资料可查'}</span><strong>${esc(x.product)}</strong><p>${esc(x.purchase?.value||Object.values(x.specs).slice(0,2).join(' · '))}</p><span class="pick-price">${money(x.price)} <span aria-hidden="true">↗</span></span><small>${historical?'历史参考价 · 原记录 '+esc(x.price.observed_at):'参考价 '+esc(x.price.observed_at)+' · 库存另核对'}</small></button>`;}).join('');
 }
 function fillPersonal(){
  $('personalNickname').value=preferences.nickname;$('personalBudget').value=preferences.budget;$('personalScene').value=preferences.scene;$('personalIntensity').value=preferences.intensity;$('personalCosmicTone').value=preferences.cosmicTone;
@@ -219,6 +257,7 @@ renderChannels();applyPreferences();theme();render();
 
 function renderBrandTeasers(){
  const groups=brandDirectory(items,brandPicks).filter(b=>b.picks.length).slice(0,4);
+ const section=$('brandPicks').closest('section');if(section)section.hidden=!groups.length;
  $('brandPicks').innerHTML=groups.map(b=>{const p=b.picks[0],x=items.find(x=>x.id===p.product_id);return `<button class="brand-pick" data-brand-open="${esc(b.key)}"><span class="brand-pick-top">${esc(b.label)}<span aria-hidden="true">↗</span></span><small>${esc(p.category)} · ${x.price.max<=100?'百元优先':'有条件升级'}</small><strong>${esc(x.product)}</strong><p>${esc(p.reason)}</p><span class="brand-pick-price">${money(x.price)}<small>参考价 ${esc(x.price.observed_at)}</small></span></button>`;}).join('');
 }
 // 星球好物：所有展示内容来自配置，代码只负责筛选、跳转与可访问呈现。

@@ -11,7 +11,7 @@ const emit=(name,detail)=>document.dispatchEvent(new CustomEvent(name,{detail}))
 let shopping=false;
 const entry=$('entryScreen'),storefront=$('storefront');
 storefront.inert=true;entry.inert=false;
-function enterShop(selection={}){shopping=true;entry.hidden=true;entry.inert=true;storefront.hidden=false;storefront.inert=false;document.body.classList.add('shop-active');petWrap.hidden=true;petPanel.hidden=true;emit('city:enter',selection);sizeSky();syncEffects();window.scrollTo({top:0,behavior:'instant'});$('heroTitle').focus({preventScroll:true});if(!mobile())openRail(false);}
+function enterShop(selection={}){save('domyon-visited',true);shopping=true;entry.hidden=true;entry.inert=true;storefront.hidden=false;storefront.inert=false;document.body.classList.add('shop-active');petWrap.hidden=true;petPanel.hidden=true;emit('city:enter',selection);sizeSky();syncEffects();window.scrollTo({top:0,behavior:'instant'});$('heroTitle').focus({preventScroll:true});if(!mobile())openRail(false);}
 function returnToEntry(){shopping=false;closeRail(false);document.querySelectorAll('dialog[open]').forEach(d=>d.close());storefront.hidden=true;storefront.inert=true;entry.hidden=false;entry.inert=false;document.body.classList.remove('shop-active');petWrap.hidden=read('domyon-pet-hidden',false)===true;petPanel.hidden=true;sizeSky();syncEffects();window.scrollTo({top:0,behavior:'instant'});$('entrySearch').focus({preventScroll:true});}
 const scrollToCatalog=()=>{$('products').scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});$('products').focus({preventScroll:true});};
 
@@ -198,3 +198,6 @@ document.addEventListener('city:effects',e=>{effects=e.detail===true;save('domyo
 document.addEventListener('city:theme',()=>{sizeSky();syncEffects();});document.addEventListener('city:preferences',()=>{sizeSky();syncEffects();});
 // Visible by default. An unsupported observer cannot hide content.
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('has-arrived');observer.unobserve(e.target);}},{threshold:.08});const observe=()=>document.querySelectorAll('.product-row,.featured-card').forEach(el=>observer.observe(el));document.addEventListener('catalog:render',observe);observe();}
+// Returning visitors skip the star gate and go straight to the shop.
+// First visits still show the gate; "返回入口" brings it back any time.
+if(read('domyon-visited',false)===true&&!shopping)enterShop();

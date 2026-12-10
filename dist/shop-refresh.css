@@ -1,0 +1,138 @@
+@charset "UTF-8";
+/* Shop refresh: homepage density, header category menu, card photos and
+   a more obvious entry/skip. Loaded last in the bundle so these rules win
+   on equal specificity. Desktop density is scoped to >=901px; phones keep
+   their own layout. */
+
+/* A section with no content must not leave a blank area. JS toggles the
+   hidden attribute; this makes sure author styles cannot override it. */
+.value-spotlight[hidden],
+.brand-spotlight[hidden],
+.planet-spotlight[hidden] {
+  display: none !important;
+}
+
+/* ---- Homepage density (desktop) ---- */
+@media (min-width: 901px) {
+  .hero.shop-banner {
+    min-height: 196px;
+    padding: 16px 28px;
+  }
+  .hero {
+    height: auto;
+  }
+  .shop-banner h1 {
+    font-size: clamp(26px, 2.2vw, 34px);
+    margin: 8px 0 6px;
+  }
+  .hero-copy > p {
+    margin: 0 0 10px;
+  }
+  .shop-banner .hero-shortcuts {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .shop-banner .hero-shortcuts button {
+    min-height: 38px;
+    padding: 8px 14px;
+  }
+  .personal-dashboard {
+    padding: 13px 20px;
+    margin-top: 12px;
+  }
+  .value-spotlight {
+    margin-top: 14px;
+  }
+  .brand-spotlight,
+  .planet-spotlight {
+    margin-top: 18px;
+  }
+}
+
+/* ---- Header category menu (desktop) ---- */
+.category-menu-wrap {
+  position: relative;
+  flex: none;
+}
+.category-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.category-menu-button:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.category-menu-button .menu-caret {
+  font-size: 11px;
+  color: var(--muted);
+}
+.category-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 230px;
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(2, 6, 20, 0.35);
+  z-index: 70;
+}
+.category-menu button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.category-menu button:hover,
+.category-menu button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  outline: none;
+}
+.category-menu button small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.category-menu button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .category-menu-wrap {
+    display: none;
+  }
+}
+
+/* ---- Obvious entry / skip ---- */
+.entry-search #enterCity {
+  min-height: 58px;
+  padding: 12px 28px;
+  font-size: 17px;
+}
+#portalDialog .portal-controls #portalSkip {
+  min-height: 52px;
+  padding: 12px 28px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 12px;
+}
