@@ -86,6 +86,9 @@
 - Removed the outdated root deployment archives `site-deploy.tar.gz` and `site-v8.tar.gz` from the working tree; both remain recoverable from Git history. Do not re-add them and do not treat them as current releases.
 - These housekeeping decisions supersede the earlier "preserve existing archives" wording for those two root files. Continue to preserve `archives/` snapshots and the repository history.
 
+## Starry passage made watchable 2026-12-10 (user-directed)
+- The user asked for the entrance starry passage to be the kind you can enjoy watching. The passage is now more vivid: longer warp-star streaks, a denser star field in the tunnel (640 desktop / 320 phone), a brighter black-hole halo, a more visible Milky Way band on the entrance gate, and more frequent, longer shooting stars there. Entry timing is unchanged (default 1.5 s passage, auto-advance kept, skip always available); only the visuals are richer.
+
 ## No product images requested 2026-12-10 (user-directed, supersedes the 2026-12-10 photo rule above)
 - The user said all products should show no images ("全部商品都不需要展示图"). Product cards and planet-goods cards render no product photos at all; every card uses the same imageless layout. The `image_source` records remain in the catalog data as source evidence but are never rendered. Do not re-add card photos or image fallbacks unless the user asks.
 

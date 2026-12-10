@@ -35,7 +35,7 @@ export function createNightSky(width,height,options={}){
   if(!light)for(let i=0;i<34;i++){
     const u=i/33,x=u*width,y=height*(.68-u*.49)+Math.sin(u*7)*height*.04,r=Math.min(width,height)*(.06+(i%4)*.012);
     const fog=ctx.createRadialGradient(x,y,0,x,y,r);
-    fog.addColorStop(0,`rgba(${crimson?'210,74,122':'130,143,235'},.055)`);fog.addColorStop(.35,`rgba(${crimson?'117,37,86':'83,53,147'},.045)`);fog.addColorStop(1,'rgba(0,0,0,0)');
+    fog.addColorStop(0,`rgba(${crimson?'210,74,122':'130,143,235'},.09)`);fog.addColorStop(.35,`rgba(${crimson?'117,37,86':'83,53,147'},.07)`);fog.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=fog;ctx.fillRect(x-r,y-r,r*2,r*2);
   }
   for(let i=0;i<Math.round((mobile?600:1550)*factor);i++){

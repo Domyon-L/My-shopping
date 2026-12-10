@@ -41,7 +41,7 @@ export function paintBlackHole(ctx,f,crimson=false){
  const hot=crimson?'255,105,137':'222,146,255',cool='113,220,255',pearl='230,225,255';
  ctx.save();ctx.translate(f.cx,f.cy);ctx.globalAlpha=f.holeAlpha;ctx.globalCompositeOperation='screen';
  const glow=ctx.createRadialGradient(0,0,f.core*.9,0,0,f.radius*1.48);
- glow.addColorStop(0,'rgba(0,0,0,0)');glow.addColorStop(.23,`rgba(${hot},.11)`);glow.addColorStop(.52,'rgba(92,72,179,.07)');glow.addColorStop(1,'rgba(18,15,46,0)');
+ glow.addColorStop(0,'rgba(0,0,0,0)');glow.addColorStop(.23,`rgba(${hot},.17)`);glow.addColorStop(.52,'rgba(92,72,179,.11)');glow.addColorStop(1,'rgba(18,15,46,0)');
  ctx.fillStyle=glow;ctx.fillRect(-f.radius*1.5,-f.radius*1.5,f.radius*3,f.radius*3);
  ctx.save();ctx.rotate(-.23);
  // Broad dim bands support sharp filaments instead of equally bright circles.

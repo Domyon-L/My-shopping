@@ -68,7 +68,7 @@ function drawTunnel(){
  const night=createNightSky(w,h,{intensity:document.documentElement.dataset.intensity,tone:crimson?'crimson':'galaxy'});
  const colors=['108,227,255','143,174,255',crimson?'255,100,132':'226,155,255','225,239,255'];
  const seed=i=>{const a=Math.random()*Math.PI*2,r=.08+Math.random()*.76;return {x:Math.cos(a)*r,y:Math.sin(a)*r,z:Math.random(),angle:0,color:colors[i%colors.length]};};
- const stars=Array.from({length:w<600?230:470},(_,i)=>seed(i));
+ const stars=Array.from({length:w<600?320:640},(_,i)=>seed(i));
  const icons=Array.from({length:w<600?8:16},(_,i)=>({...seed(i),z:(i+.3)/(w<600?8:16),path:typeof Path2D==='function'?new Path2D(SHOP_ICON_PATHS[i%SHOP_ICON_PATHS.length]):null}));
  const debris=Array.from({length:w<600?42:96},(_,i)=>({...seed(i),spin:Math.random()*6.28,verts:3+i%3,scale:.55+Math.random()*.75}));
  const orbs=Array.from({length:w<600?9:20},(_,i)=>({...seed(i),orb:1.6+Math.random()*2.6}));
@@ -207,8 +207,8 @@ function drawSky(t){raf=0;if(!ctx||!effects||reduce.matches||document.hidden||po
     const dx=pointer.x-s.x,dy=pointer.y-s.y;if(dx*dx+dy*dy<16000){ctx.strokeStyle=light?'rgba(10,113,158,.16)':'rgba(99,232,255,.22)';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();}
     if(i%3===0&&stars[i+1]){const n=stars[i+1];if(Math.hypot(s.x-n.x,s.y-n.y)<120){ctx.strokeStyle=light?'rgba(20,101,147,.14)':'rgba(129,157,255,.18)';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(n.x,n.y);ctx.stroke();}}
   }
-  if(t>nextMeteor){meteors.push({x:Math.random()*w,y:Math.random()*h*.35,life:1});nextMeteor=t+(shopping?12000:6000)+Math.random()*8000;}
-  for(const m of meteors){m.x+=8*dt;m.y+=3*dt;m.life-=.018*dt;ctx.strokeStyle=`rgba(${light?'15,111,167':document.documentElement.dataset.cosmicTone==='crimson'?'255,99,142':'143,207,255'},${Math.max(0,m.life)*.6})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-100,m.y-37.5);ctx.stroke();}meteors=meteors.filter(m=>m.life>0);raf=requestAnimationFrame(drawSky);
+  if(t>nextMeteor){meteors.push({x:Math.random()*w,y:Math.random()*h*.35,life:1});nextMeteor=t+(shopping?9000:3500)+Math.random()*5000;}
+  for(const m of meteors){m.x+=8*dt;m.y+=3*dt;m.life-=.018*dt;ctx.strokeStyle=`rgba(${light?'15,111,167':document.documentElement.dataset.cosmicTone==='crimson'?'255,99,142':'143,207,255'},${Math.max(0,m.life)*.6})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-140,m.y-52.5);ctx.stroke();}meteors=meteors.filter(m=>m.life>0);raf=requestAnimationFrame(drawSky);
 }
 function syncEffects(){cancelAnimationFrame(raf);raf=0;const animate=effects&&!reduce.matches;if(!animate||document.hidden){cancelAnimationFrame(portalFrame);portalFrame=0;}else if(portal.open&&portalPainter&&!portalFrame){portalFrame=requestAnimationFrame(portalPainter);}sky.hidden=!animate;document.documentElement.classList.toggle('effects-off',!animate);$('snowToggle').setAttribute('aria-pressed',String(effects));$('snowToggle').setAttribute('aria-label',effects?'关闭星空动效':'开启星空动效');if(animate&&!portal.open&&!document.hidden){last=0;raf=requestAnimationFrame(drawSky);}}
 $('snowToggle').addEventListener('click',()=>{effects=!effects;save('domyon-effects',effects);syncEffects();});
