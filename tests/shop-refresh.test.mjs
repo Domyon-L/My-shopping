@@ -32,39 +32,29 @@ test('value section shows historical picks and brand section hides when no brand
  }finally{b.dom.window.close();}
 });
 
-test('product cards render merchant photos where the catalog has one',()=>{
+test('product cards never render merchant photos',()=>{
  const b=boot();try{
   const {$,w}=b;
-  // Cards without a photo keep the imageless layout (no placeholder).
-  const plain=[...w.document.querySelectorAll('#products .product-card')].filter(c=>!c.querySelector('.product-picture'));
-  assert(plain.length>0);
+  // No product card shows a photo, even for items that carry an image_source.
+  const cards=[...w.document.querySelectorAll('#products .product-card')];
+  assert(cards.length>0);
+  assert(cards.every(c=>!c.querySelector('img,.product-picture,.media-fallback')));
   $('#search').value='凝胶中性墨水圆珠笔芯';
   $('#search').dispatchEvent(new w.Event('input',{bubbles:true}));
   b.advance(200);
   const card=w.document.querySelector('#products .product-card[data-product="2135"]');
   assert(card,'expected the MUJI pen refill card in the results');
-  const img=card.querySelector('.product-picture img');
-  assert(img,'expected a merchant photo on the card');
-  assert(img.src.includes('muji.com.cn'));
-  assert.equal(img.getAttribute('loading'),'lazy');
-  assert.equal(img.getAttribute('decoding'),'async');
+  assert.equal(card.querySelectorAll('img,.product-picture,.media-fallback').length,0);
   assert.deepEqual(b.errors,[]);
  }finally{b.dom.window.close();}
 });
 
-test('a merchant photo that fails to load falls back to the type icon',()=>{
+test('planet cards never show product photos',()=>{
  const b=boot();try{
   const {$,w}=b;
-  $('#search').value='凝胶中性墨水圆珠笔芯';
-  $('#search').dispatchEvent(new w.Event('input',{bubbles:true}));
-  b.advance(200);
-  const card=w.document.querySelector('#products .product-card[data-product="2135"]');
-  const img=card.querySelector('.product-picture img');
-  assert(img);
-  img.dispatchEvent(new w.Event('error'));
-  assert.equal(card.querySelector('.product-picture img'),null);
-  assert.equal(card.querySelector('.product-picture').classList.contains('has-photo'),false);
-  assert(card.querySelector('.product-picture .media-fallback svg'));
+  const cards=[...w.document.querySelectorAll('#planetGoods .planet-card')];
+  assert(cards.length>0);
+  assert(cards.every(c=>!c.querySelector('img')));
   assert.deepEqual(b.errors,[]);
  }finally{b.dom.window.close();}
 });

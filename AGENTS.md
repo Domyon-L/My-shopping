@@ -86,6 +86,9 @@
 - Removed the outdated root deployment archives `site-deploy.tar.gz` and `site-v8.tar.gz` from the working tree; both remain recoverable from Git history. Do not re-add them and do not treat them as current releases.
 - These housekeeping decisions supersede the earlier "preserve existing archives" wording for those two root files. Continue to preserve `archives/` snapshots and the repository history.
 
+## No product images requested 2026-12-10 (user-directed, supersedes the 2026-12-10 photo rule above)
+- The user said all products should show no images ("全部商品都不需要展示图"). Product cards and planet-goods cards render no product photos at all; every card uses the same imageless layout. The `image_source` records remain in the catalog data as source evidence but are never rendered. Do not re-add card photos or image fallbacks unless the user asks.
+
 ## Redesign requested 2026-12-10 (user-directed, supersedes the conflicting rules above)
 - The user asked for a proper shopping site with free rein on details, keeping the starry entrance. Two earlier rules are superseded by that direction: product cards DO show real merchant photos from `image_source` (only genuine photos, never placeholders or generic images; cards without a photo keep their existing look), and a visible labelled top-bar 分类 dropdown exists alongside the sidebar drawer (v21's "do not bring back a visible desktop classification toggle" referred to the sidebar edge handle, not this dropdown).
 - Premium finish: one restrained champagne-gold accent for primary actions and prices, Songti serif display type, refined cards with hover lift; system fonts only, no remote font or CDN dependency. The light/day theme keeps the same gold.
