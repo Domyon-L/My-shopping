@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {boot} from './helpers.mjs';
 import {freshState,filterCatalog,catalogNavigation} from '../dist/catalog-core.mjs';
-const now=new Date('2026-10-14T12:00:00+08:00');
+const now=new Date('2026-12-10T12:00:00+08:00');
 
 test('classification counts follow scope and search; zero-result categories are not offered',()=>{
  const b=boot();try{

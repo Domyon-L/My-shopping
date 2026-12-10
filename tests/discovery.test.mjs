@@ -6,7 +6,7 @@ import {boot} from './helpers.mjs';
 import {normalizePreferences,withinBudget,upgradeReason} from '../dist/personal-core.mjs';
 import {filterCatalog,freshState} from '../dist/catalog-core.mjs';
 const {items}=JSON.parse(fs.readFileSync('catalog/reviewed-catalog.json','utf8'));
-const now=new Date('2026-10-14T12:00:00+08:00');
+const now=new Date('2026-12-10T12:00:00+08:00');
 
 test('default browsing preserves inventory while the first page stays within 100 yuan',()=>{
  const b=boot();try{
@@ -25,7 +25,7 @@ test('hard budget searches use the range upper bound and upgrades require curren
  const within=structuredClone(x);within.price.max=100;assert.equal(filterCatalog([within],{...freshState(),q:'100元以内'},[],now).length,1);
  const upgraded=filterCatalog(items,{...freshState(),valueMode:'upgrade'},[],now);
  assert.equal(upgraded.length,16);assert(upgraded.some(x=>x.id===1005));assert(upgraded.every(x=>upgradeReason(x)&&x.price.kind==='documented'&&x.price.max<=300));
- assert.equal(filterCatalog(items,{...freshState(),valueMode:'upgrade'},[],new Date('2027-01-01')).length,0);
+ assert.equal(filterCatalog(items,{...freshState(),valueMode:'upgrade'},[],new Date('2027-01-10')).length,0);
  const b=boot();try{b.click('.quick-browse [data-value="upgrade"]');assert.equal(b.$('#resultCount').textContent,'16 件');b.$('#search').value='fx-991CN CW II';b.$('#searchForm').dispatchEvent(new b.w.Event('submit',{bubbles:true,cancelable:true}));assert.equal(b.$('#resultCount').textContent,'1 件');assert(b.$('.purchase-note.upgrade').textContent.includes('中文自然书写'));assert(b.$('.product-price').textContent.includes('218'));b.click('.card-detail');assert(b.$('.detail-purchase').textContent.includes('考试'));assert.deepEqual(b.errors,[]);}finally{b.dom.window.close();}
 });
 

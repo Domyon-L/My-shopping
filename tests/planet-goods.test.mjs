@@ -147,8 +147,8 @@ test('static skeleton covers first paint and back-to-top follows scrolling',()=>
 test('runtime still expires stale documented prices while the build snapshot stays fixed',()=>{
  const current=items.find(x=>x.price.kind==='documented'&&x.review.status==='documented');
  assert(current);
- assert(isListed(current,new Date('2026-10-15T12:00:00+08:00')));
- assert(!isListed(current,new Date('2026-12-15T12:00:00+08:00')));
+ assert(isListed(current,new Date('2026-12-10T12:00:00+08:00')));
+ assert(!isListed(current,new Date('2027-01-10T12:00:00+08:00')));
  const planetCSS=fs.readFileSync('dist/planet-goods.css','utf8');
  const upgradeCSS=fs.readFileSync('dist/ui-upgrade.css','utf8');
  assert(planetCSS.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));

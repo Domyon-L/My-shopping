@@ -6,7 +6,7 @@ import {searchTerms} from '../dist/search-core.mjs';
 import {suggestions} from '../dist/personal-core.mjs';
 import {boot} from './helpers.mjs';
 const {items}=JSON.parse(fs.readFileSync('catalog/reviewed-catalog.json'));
-const now=new Date('2026-10-15T23:10:00+08:00');
+const now=new Date('2026-12-10T12:00:00+08:00');
 const search=(q,state={})=>filterCatalog(items,{...freshState(),q,...state},[],now);
 const ids=xs=>xs.map(x=>x.id).sort((a,b)=>a-b);
 const pants=items.filter(x=>isListed(x,now)&&x.type==='服饰鞋包'&&x.group==='下装'&&/裤/.test(x.category));

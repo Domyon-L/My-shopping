@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {BANDS,freshState,filterCatalog,priceUsable,priceMid,parseSearch,isListed} from '../dist/catalog-core.mjs';
 const {items,meta}=JSON.parse(fs.readFileSync('catalog/reviewed-catalog.json','utf8'));
-const now=new Date('2026-10-14T12:00:00+08:00');
+const now=new Date('2026-12-10T12:00:00+08:00');
 const listed=items.filter(x=>isListed(x,now));
 const current=listed.filter(x=>x.price.kind==='documented');
 const historical=listed.filter(x=>x.price.kind==='historical');
@@ -13,7 +13,7 @@ test('all catalog records carry review status; new entries have model evidence a
  assert.equal(items.length,1016);assert.equal(new Set(items.map(x=>x.id)).size,items.length);
  assert.equal(meta.total_records,items.length);assert.equal(meta.original_count,850);assert.equal(meta.target_visible_count,1000);assert.equal(meta.visible_count,1000);assert.equal(listed.length,meta.visible_count);
  for(const x of items){assert(x.type&&x.group&&x.category);assert(x.review.checked_at);assert.equal(x.review.physical_tested,false);assert(!('rating' in x));assert(!('score' in x));}
- const batch=items.filter(x=>x.isNew);assert.equal(batch.length,154);assert.equal(batch.length,meta.new_count);
+ const batch=items.filter(x=>x.isNew);assert.equal(batch.length,114);assert.equal(batch.length,meta.new_count);
  for(const x of batch){assert.equal(x.review.status,'documented');assert(x.model&&x.variant);assert(Object.keys(x.specs).length);assert(x.limits.length);assert(x.source.checked_at);assert(x.source.urls.length);for(const s of x.source.urls)assert.equal(new URL(s.url).protocol,'https:');}
  assert.deepEqual(byId(filterCatalog(items,{...freshState(),scope:'documented'},[],now)),byId(listed.filter(x=>x.review.status==='documented')));
  assert.deepEqual(byId(filterCatalog(items,freshState(),[],now)),byId(listed));
@@ -35,7 +35,9 @@ test('public catalog distinguishes original historical references from sourced c
  assert.equal(published.items.filter(x=>x.price.kind==='documented').length,meta.documented_price_count);
  const historical=published.items.filter(x=>x.price.kind==='historical');assert.equal(historical.length,meta.historical_price_count);
  const legacy=new Map(JSON.parse(fs.readFileSync('catalog/legacy-original.json','utf8')).map(x=>[x.id,x]));
- for(const x of historical){const old=legacy.get(x.id);assert.deepEqual([x.price.min,x.price.max,x.price.observed_at],[old.price.min,old.price.max,old.price.updated_at]);assert.equal(x.review.status,'pending');assert.equal(x.price.url,null);}
+ const demoted=historical.filter(x=>x.review.issues?.includes('近期价格未取得当期证据'));assert.equal(demoted.length,41);
+ for(const x of historical.filter(x=>!demoted.includes(x))){const old=legacy.get(x.id);assert(old);assert.deepEqual([x.price.min,x.price.max,x.price.observed_at],[old.price.min,old.price.max,old.price.updated_at]);assert.equal(x.review.status,'pending');assert.equal(x.price.url,null);}
+ for(const x of demoted){assert.equal(x.review.status,'pending');assert.equal(x.price.url,null);assert(['2026-10-14','2026-10-11'].includes(x.price.observed_at));assert(Number.isFinite(x.price.min)&&x.price.min>0&&x.price.max>=x.price.min);}
  const old=historical[0];assert(isListed(old,now));
  for(const changes of [{observed_at:null},{observed_at:'2027-01-01'},{currency:'USD'},{min:0},{max:-1}])assert(!isListed({...old,price:{...old.price,...changes}},now));
  assert(!isListed({...old,review:{status:'merged'}},now));

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {freshState,filterCatalog,evidenceTier,productURL,preferenceProfile,recommendationReasons,priceUsable,isListed} from '../dist/catalog-core.mjs';
 const {items}=JSON.parse(fs.readFileSync('catalog/reviewed-catalog.json','utf8'));
-const now=new Date('2026-10-14T12:00:00+08:00');
+const now=new Date('2026-12-10T12:00:00+08:00');
 test('recommendation keeps evidence tiers intact and diversifies the first six',()=>{
  const ranked=filterCatalog(items,freshState(),[],now);assert.equal(ranked.length,1000);assert.equal(ranked.length,items.filter(x=>isListed(x,now)).length);assert(ranked.slice(0,6).every(x=>evidenceTier(x,now)===2));assert(new Set(ranked.slice(0,6).map(x=>x.type)).size>=3);
  assert.deepEqual(ranked.map(x=>x.id),filterCatalog(items,freshState(),[],now).map(x=>x.id));
@@ -29,6 +29,6 @@ test('recommendation respects search, scenario, price dates and budget boundarie
  const searchable=x=>[x.brand,x.product,x.model,x.type,x.group,x.category,x.variant,...x.tags,...Object.values(x.specs)].join(' ').toLowerCase();
  const expected=items.filter(x=>isListed(x,now)&&priceUsable(x.price,false,now)&&x.price.max<=100&&searchable(x).includes('收纳'));
  assert(expected.length>1);assert.deepEqual(storage.map(x=>x.id).sort((a,b)=>a-b),expected.map(x=>x.id).sort((a,b)=>a-b));assert(storage.some(x=>x.id===683));
- assert.equal(filterCatalog(items,{...freshState(),budget:'0-50',history:false},[],new Date('2027-01-01')).length,0);
+ assert.equal(filterCatalog(items,{...freshState(),budget:'0-50',history:false},[],new Date('2027-01-10')).length,0);
  const futurePrice={...items.find(x=>x.id===683).price,observed_at:'2027-01-01'};assert(!priceUsable(futurePrice,false,now));
 });

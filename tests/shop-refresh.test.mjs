@@ -6,13 +6,13 @@ import {filterCatalog,freshState} from '../dist/catalog-core.mjs';
 const reviewed=JSON.parse(fs.readFileSync('catalog/reviewed-catalog.json','utf8'));
 const {items}=reviewed;
 
-// Documented prices expire 30 days after the check date, so the old
-// documented-only value pool is empty once the batch goes stale. The
-// homepage value section must fall back to the 100-yuan channel (which
-// includes dated historical references, labelled as such) instead of
-// leaving a blank area.
+// Documented prices expire 30 days after the check date, so the documented-only
+// value pool is empty once the batch goes stale. The homepage value section must
+// fall back to the 100-yuan channel (which includes dated historical references,
+// labelled as such) instead of leaving a blank area. The batch was re-verified
+// on 2026-12-10, so the stale date used here is 31 days after that check.
 test('value picks fall back to historical references once documented prices expire',()=>{
- const now=new Date('2026-12-10T12:00:00+08:00');
+ const now=new Date('2027-01-10T12:00:00+08:00');
  assert.equal(filterCatalog(items,{...freshState(),scope:'documented',max:100},[],now).length,0);
  const xs=filterCatalog(items,{...freshState(),valueMode:'hundred'},[],now);
  assert(xs.length>0);

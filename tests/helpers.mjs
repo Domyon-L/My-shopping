@@ -11,7 +11,7 @@ import * as cloudCore from '../dist/cloud-core.mjs';
 import * as planetCore from '../dist/planet-goods-core.mjs';
 // 目录规则按“价格核对日起 30 天”判定近期标价；测试固定到发布审核日，
 // 避免真实日期推进让既有目录断言失效。显式传入 now 的过期测试不受影响。
-const RELEASE_NOW=new Date('2026-10-15T12:00:00+08:00').getTime();
+const RELEASE_NOW=new Date('2026-12-10T12:00:00+08:00').getTime();
 const RealDate=Date;
 class FrozenDate extends RealDate{constructor(...args){if(args.length)super(...args);else super(RELEASE_NOW);}static now(){return RELEASE_NOW;}}
 globalThis.Date=FrozenDate;

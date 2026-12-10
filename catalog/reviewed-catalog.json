@@ -3,21 +3,21 @@
     "taxonomy_version": 21,
     "taxonomy_updated_at": "2026-10-15",
     "reviewed_at": "2026-10-11",
-    "latest_batch_reviewed_at": "2026-10-14",
+    "latest_batch_reviewed_at": "2026-12-10",
     "target_visible_count": 1000,
-    "price_reviewed_at": "2026-10-14",
+    "price_reviewed_at": "2026-12-10",
     "original_count": 850,
-    "new_count": 154,
+    "new_count": 114,
     "total_records": 1016,
     "visible_count": 1000,
     "retained_count": 1015,
     "hidden_count": 15,
-    "documented_count": 175,
-    "pending_count": 840,
+    "documented_count": 134,
+    "pending_count": 881,
     "merged_count": 1,
     "removed_unsubstantiated_scores": 850,
-    "documented_price_count": 160,
-    "historical_price_count": 840,
+    "documented_price_count": 119,
+    "historical_price_count": 881,
     "method": "恢复原目录中有历史参考价的记录，保留原价格日期并明确标注历史；有据精选只收录资料完整且近期价格有来源的商品。尚无价格记录的商品暂不展示。",
     "rejected_candidates": [
       {
@@ -31294,21 +31294,20 @@
         "checked_at": "2026-10-11"
       },
       "review": {
-        "status": "documented",
+        "status": "pending",
         "checked_at": "2026-10-11",
-        "method": "型号、规格、适用限制与官方资料人工交叉核对",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 74.99,
         "max": 74.99,
-        "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/ikea-365-fu-gai-shi-pin-he-chang-fang-xing-bo-li-huo-shu-zhi-s09276773/",
-        "label": "宜家中国公开标价",
-        "variant": "货号 092.767.73；玻璃盒及硅树脂盖，1 L",
-        "note": "页面显示地区缺货提示；参考标价不表示现货。"
+        "observed_at": "2026-10-11",
+        "url": null
       },
       "isNew": false,
       "updated_at": "2026-10-11",
@@ -31385,7 +31384,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/samla-box-with-lid-transparent-s19440848/",
         "label": "宜家中国公开标价",
         "variant": "货号 194.408.48；附盖透明收纳盒，5 L",
@@ -39151,7 +39150,7 @@
         "currency": "CNY",
         "min": 1899,
         "max": 1899,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
         "label": "Apple 中国大陆公开标价",
         "variant": "AirPods Pro 3；USB-C MagSafe 充电盒",
@@ -39238,7 +39237,7 @@
         "currency": "CNY",
         "min": 3799,
         "max": 3799,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.apple.com.cn/shop/buy-ipad/ipad",
         "label": "Apple 中国大陆公开标价",
         "variant": "iPad A16；128 GB；无线局域网版",
@@ -39376,7 +39375,7 @@
         "currency": "CNY",
         "min": 218,
         "max": 218,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.casio.com.cn/scientific-calculators/product.FX-991CN-CW-PLUS/",
         "label": "卡西欧中国官网公开标价",
         "variant": "fx-991CN CW II；黑色；硬质保护壳",
@@ -39778,7 +39777,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/ikea-365-shi-pin-he-zheng-fang-xing-bo-li-00359211/",
         "label": "宜家中国公开标价",
         "variant": "货号 003.592.11；正方形玻璃盒身，1.2 L；盖另购",
@@ -39856,7 +39855,7 @@
         "currency": "CNY",
         "min": 4.99,
         "max": 4.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-xue-pi-dao-lu-se-00521953/",
         "label": "宜家中国公开标价",
         "variant": "绿色，单把",
@@ -39928,7 +39927,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/stensnultra-si-tan-na-jia-qie-cai-qi-hei-se-hui-lan-se-tou-ming-00618691/",
         "label": "宜家中国公开标价",
         "variant": "黑色灰蓝色/透明",
@@ -40000,7 +39999,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-pei-liao-wan-duo-se-90515165/",
         "label": "宜家中国公开标价",
         "variant": "多色，18 cm，3只装",
@@ -40071,7 +40070,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-shou-chi-ca-cai-qi-hui-bai-50521936/",
         "label": "宜家中国公开标价",
         "variant": "灰白，单把",
@@ -40142,7 +40141,7 @@
         "currency": "CNY",
         "min": 49.99,
         "max": 49.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/ikea-365-ca-cai-qi-hei-se-40422319/",
         "label": "宜家中国公开标价",
         "variant": "黑色，长26 cm",
@@ -40213,7 +40212,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/ikea-365-vaerdefull-ikea-365-wa-fu-rou-zao-hei-se-80163408/",
         "label": "宜家中国公开标价",
         "variant": "黑色，长24 cm",
@@ -40284,7 +40283,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/vardagen-wa-da-en-bao-dao-60324365/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢，13 cm",
@@ -40355,7 +40354,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/idealisk-ai-di-li-si-ca-cai-qi-bu-xiu-gang-50191907/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢",
@@ -40427,7 +40426,7 @@
         "currency": "CNY",
         "min": 69.99,
         "max": 69.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/idealisk-ai-di-li-si-ma-ling-shu-ya-zha-qi-bu-xiu-gang-80191915/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢",
@@ -40498,7 +40497,7 @@
         "currency": "CNY",
         "min": 24.99,
         "max": 24.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/vardagen-wa-da-en-dai-bing-xue-pi-qi-bu-xiu-gang-shan-mao-ju-70581482/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢/山毛榉，33 cm",
@@ -40569,7 +40568,7 @@
         "currency": "CNY",
         "min": 7.99,
         "max": 7.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-huang-you-dao-hui-bai-60529381/",
         "label": "宜家中国公开标价",
         "variant": "灰白",
@@ -40640,7 +40639,7 @@
         "currency": "CNY",
         "min": 24.99,
         "max": 24.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/koncis-kang-ji-si-ya-suan-qi-bu-xiu-gang-60173564/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢色",
@@ -40711,7 +40710,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/svartfisk-si-wa-fei-si-chu-yong-jian-dao-bu-xiu-gang-hei-se-80562765/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢/黑色",
@@ -40783,7 +40782,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-shui-guo-qie-pian-dao-4-jian-tao-duo-se-40529396/",
         "label": "宜家中国公开标价",
         "variant": "多色，含底座",
@@ -40854,8 +40853,8 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/stralfena-si-jia-fen-na-yi-da-li-mian-can-ju-shi-xin-hua-mu-60587494/",
+        "observed_at": "2026-12-10",
+        "url": "https://www.ikea.cn/cn/zh/rooms/kitchen/gallery/what-is-the-best-cookware-how-to-choose-a-pan-pub8e483fd6",
         "label": "宜家中国公开标价",
         "variant": "上油实心桦木，30 cm",
         "note": "按页面普通标价记录，未计配送费；会员限时优惠另看结算页。"
@@ -40926,7 +40925,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-kai-guan-qi-hui-bai-liang-cheng-se-40529400/",
         "label": "宜家中国公开标价",
         "variant": "灰白/亮橙色，21 cm",
@@ -40997,7 +40996,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-ji-dan-qie-pian-ji-hui-bai-40605125/",
         "label": "宜家中国公开标价",
         "variant": "灰白",
@@ -41073,7 +41072,7 @@
         "currency": "CNY",
         "min": 69.99,
         "max": 69.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/ikea-365-chang-bing-dai-gai-guo-bu-xiu-gang-80625329/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢，1 L",
@@ -41144,7 +41143,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-bing-qi-lin-shao-qian-qing-lu-se-20620339/",
         "label": "宜家中国公开标价",
         "variant": "浅青绿色",
@@ -41215,8 +41214,8 @@
         "currency": "CNY",
         "min": 7.99,
         "max": 7.99,
-        "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-ning-meng-zha-zhi-qi-chun-huang-se-liang-lu-se-70528692/",
+        "observed_at": "2026-12-10",
+        "url": "https://www.ikea.cn/cn/en/p/uppfylld-lemon-squeezer-bright-yellow-bright-green-70528692/",
         "label": "宜家中国公开标价",
         "variant": "纯黄色/亮绿色，15 cm",
         "note": "按页面普通标价记录，未计配送费；会员限时优惠另看结算页。"
@@ -41286,8 +41285,8 @@
         "currency": "CNY",
         "min": 4.99,
         "max": 4.99,
-        "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-bi-sa-bing-qie-dao-hui-bai-10521938/",
+        "observed_at": "2026-12-10",
+        "url": "https://www.ikea.cn/cn/en/p/uppfylld-pizza-cutter-off-white-10521938/",
         "label": "宜家中国公开标价",
         "variant": "灰白",
         "note": "按页面普通标价记录，未计配送费；会员限时优惠另看结算页。"
@@ -41358,7 +41357,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-zhi-bang-bing-he-qian-qing-lu-se-90616918/",
         "label": "宜家中国公开标价",
         "variant": "浅青绿色，6件",
@@ -41429,7 +41428,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-liang-bei-4-jian-tao-duo-se-60521974/",
         "label": "宜家中国公开标价",
         "variant": "多色",
@@ -41501,7 +41500,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-sha-la-shuai-gan-ji-bai-se-40521951/",
         "label": "宜家中国公开标价",
         "variant": "白色",
@@ -41573,7 +41572,7 @@
         "currency": "CNY",
         "min": 7.99,
         "max": 7.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppfylld-wu-pu-fei-er-de-lu-wan-liang-lu-se-20521947/",
         "label": "宜家中国公开标价",
         "variant": "亮绿色，24 cm",
@@ -41645,7 +41644,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/ikea-365-fu-gai-gan-zao-shi-pin-chu-cun-guan-tou-ming-bai-se-10134023/",
         "label": "宜家中国公开标价",
         "variant": "透明/白色，1.3 L",
@@ -41717,7 +41716,7 @@
         "currency": "CNY",
         "min": 69.99,
         "max": 69.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/havstobis-hai-si-tuo-bi-si-fu-gai-shi-pin-he-5-jian-tao-tou-ming-duo-se-70561016/",
         "label": "宜家中国公开标价",
         "variant": "透明/多色，5盒附盖",
@@ -41789,7 +41788,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/bestaemma-bei-dan-ma-fu-gai-shi-pin-he-bo-li-30495764/",
         "label": "宜家中国公开标价",
         "variant": "玻璃，0.5 L",
@@ -41861,7 +41860,7 @@
         "currency": "CNY",
         "min": 7.99,
         "max": 7.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pruta-pu-ta-fu-gai-shi-pin-he-lan-se-60597105/",
         "label": "宜家中国公开标价",
         "variant": "蓝色，0.6 L/只，3只装",
@@ -41933,7 +41932,7 @@
         "currency": "CNY",
         "min": 89.99,
         "max": 89.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/ikea-365-fu-gai-shi-pin-he-l-chang-fang-xing-bo-li-zhu-s49580535/",
         "label": "宜家中国公开标价",
         "variant": "L长方形，3.1 L，盒+竹盖",
@@ -42005,7 +42004,7 @@
         "currency": "CNY",
         "min": 12.99,
         "max": 12.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/kaptensfisk-qia-pu-fei-si-wu-can-he-huang-se-50616915/",
         "label": "宜家中国公开标价",
         "variant": "黄色，23×13×6 cm",
@@ -42077,7 +42076,7 @@
         "currency": "CNY",
         "min": 24.99,
         "max": 24.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/utbjuda-yu-te-bu-da-ke-die-fang-wu-can-he-gan-xing-shi-wu-yong-qian-lu-30607115/",
         "label": "宜家中国公开标价",
         "variant": "浅绿，干性食物用",
@@ -42149,7 +42148,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/splitterny-si-bei-te-ni-ling-shi-he-tou-ming-dan-hui-he-se-10586294/",
         "label": "宜家中国公开标价",
         "variant": "透明/淡灰褐色，300 ml",
@@ -42220,7 +42219,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/smaska-si-ma-qia-wu-can-he-30161930/",
         "label": "宜家中国公开标价",
         "variant": "硬塑料卡通盒",
@@ -42292,7 +42291,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/istad-ai-si-ta-mi-feng-dai-tu-an-lan-se-70525655/",
         "label": "宜家中国公开标价",
         "variant": "图案/蓝色，1 L/0.4 L，60只装",
@@ -42364,7 +42363,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/gullrismott-gu-rui-si-mo-duo-shi-pin-chu-wu-dai-gua-he-yong-yu-cun-fang-tu-dou-80581797/",
         "label": "宜家中国公开标价",
         "variant": "9 L，2件",
@@ -42436,7 +42435,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/skuggstubb-si-ku-si-tuo-bei-qian-lan-se-bo-li-40635504/",
         "label": "宜家中国公开标价",
         "variant": "浅蓝色，410 ml",
@@ -42508,7 +42507,7 @@
         "currency": "CNY",
         "min": 49.99,
         "max": 49.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/envaeldig-en-wei-di-sui-xing-bei-bu-xiu-gang-hei-se-40511527/",
         "label": "宜家中国公开标价",
         "variant": "不锈钢/黑色，350 ml",
@@ -42584,7 +42583,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/behoevd-bi-hu-de-bao-wen-ping-qian-lu-mi-huang-se-50353891/",
         "label": "宜家中国公开标价",
         "variant": "浅绿/米黄色，1 L",
@@ -42656,7 +42655,7 @@
         "currency": "CNY",
         "min": 79.99,
         "max": 79.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/riklig-li-ke-li-xi-cha-hu-bo-li-30163217/",
         "label": "宜家中国公开标价",
         "variant": "玻璃，1.5 L，含茶滤",
@@ -42728,7 +42727,7 @@
         "currency": "CNY",
         "min": 59.99,
         "max": 59.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/upphetta-wu-pu-ta-ka-pei-hu-cha-hu-bo-li-bu-xiu-gang-80241388/",
         "label": "宜家中国公开标价",
         "variant": "玻璃/不锈钢，1 L",
@@ -42800,7 +42799,7 @@
         "currency": "CNY",
         "min": 12.99,
         "max": 12.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/korken-kao-ken-fu-sai-ping-zi-tou-ming-bo-li-00213558/",
         "label": "宜家中国公开标价",
         "variant": "透明玻璃，1 L",
@@ -42871,7 +42870,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/idealisk-ai-di-li-si-cha-lu-bu-xiu-gang-40179835/",
         "label": "宜家中国公开标价",
         "variant": "单只，15 cm",
@@ -42943,7 +42942,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/mattlig-mo-li-ge-nai-pao-hu-bu-xiu-gang-70163215/",
         "label": "宜家中国公开标价",
         "variant": "0.5 L",
@@ -43005,23 +43004,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开宜家中国具体SKU页面，人工核对货号、产品用途、核心规格、保养限制及人民币标价；记录资料边界，不做实物质量评级",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
         "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/gladelig-ge-la-de-li-ka-pei-guo-lu-qi-tao-ci-mi-huang-se-40594805/",
-        "label": "宜家中国公开标价",
-        "variant": "陶瓷/米黄色，单杯冲煮",
-        "note": "按页面普通标价记录，未计配送费；会员限时优惠另看结算页。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "purchase": {
         "value": "有把手与内壁棱纹的单杯手冲滤杯，适合已有对应过滤用品的使用者。",
@@ -43085,7 +43083,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/dimpa-di-mu-pa-chu-wu-dai-tou-ming-90187753/",
         "label": "宜家中国公开参考价",
         "variant": "透明；65×22×65 cm",
@@ -43155,7 +43153,7 @@
         "currency": "CNY",
         "min": 30,
         "max": 30,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pepprig-pei-pu-li-ge-qing-ji-shou-na-ti-lan-20483097/",
         "label": "宜家中国公开参考价",
         "variant": "44×23×15 cm；仅提篮",
@@ -43225,7 +43223,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/rensare-lei-en-sa-rui-yi-lei-shou-na-dai-3-jian-tao-fang-ge-tu-an-hui-se-hei-se-40432506/",
         "label": "宜家中国公开参考价",
         "variant": "方格图案/灰色 黑色；3件套",
@@ -43295,7 +43293,7 @@
         "currency": "CNY",
         "min": 4.99,
         "max": 4.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/paerkla-pai-ke-la-xie-dai-10522382/",
         "label": "宜家中国公开参考价",
         "variant": "48×22 cm；侧拉链",
@@ -43365,7 +43363,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/rensare-lei-en-sa-rui-dai-fang-ge-tu-an-hei-se-70432500/",
         "label": "宜家中国公开参考价",
         "variant": "方格图案/黑色；30×40 cm/8 L",
@@ -43435,7 +43433,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/rensare-lei-en-sa-rui-fang-shui-dai-40482030/",
         "label": "宜家中国公开参考价",
         "variant": "16×12×24 cm/2.5 L",
@@ -43506,7 +43504,7 @@
         "currency": "CNY",
         "min": 49.99,
         "max": 49.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/gulldyna-gu-di-na-yu-jin-mi-huang-se-60614478/",
         "label": "宜家中国公开参考价",
         "variant": "米黄色；70×140 cm",
@@ -43576,7 +43574,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/luddvial-lu-de-wei-ya-yu-jin-hui-se-10586345/",
         "label": "宜家中国公开参考价",
         "variant": "灰色；55×120 cm",
@@ -43646,7 +43644,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/vagsjoen-wo-ge-xun-yu-jin-qian-mi-se-90494610/",
         "label": "宜家中国公开参考价",
         "variant": "浅米色；70×140 cm",
@@ -43717,7 +43715,7 @@
         "currency": "CNY",
         "min": 49.99,
         "max": 49.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/aenghoejden-an-huo-dun-yu-jin-qian-fen-se-40658213/",
         "label": "宜家中国公开参考价",
         "variant": "浅粉色；70×140 cm",
@@ -43778,23 +43776,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "实际打开宜家中国产品页面，逐项核对货号、选定规格、材料/功能、使用限制和人民币公开标价；不代表实物品质认证",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 59.99,
         "max": 59.99,
         "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/brokginst-bu-luo-jin-si-yu-jin-hei-se-70614406/",
-        "label": "宜家中国公开参考价",
-        "variant": "黑色；70×140 cm",
-        "note": "2026-10-14读取官方公开页面；非实际成交价，库存、配送费和结算价格需购买时核对。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "同一浴巾提供华夫格和毛圈两种触感，适合喜欢双面纹理的人。",
       "highlights": [
@@ -43858,7 +43855,7 @@
         "currency": "CNY",
         "min": 79.99,
         "max": 79.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/brokglim-bu-luo-ke-lin-yu-jin-bai-se-00628911/",
         "label": "宜家中国公开参考价",
         "variant": "白色；70×140 cm",
@@ -43928,7 +43925,7 @@
         "currency": "CNY",
         "min": 69.99,
         "max": 69.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/vallasan-wo-la-song-yu-jin-qian-lu-70531331/",
         "label": "宜家中国公开参考价",
         "variant": "浅绿；70×140 cm",
@@ -43998,7 +43995,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/enudden-an-nu-deng-fang-men-shi-gua-yi-gou-bai-se-40251666/",
         "label": "宜家中国公开参考价",
         "variant": "白色；宽35×高13 cm；门厚4 cm",
@@ -44068,7 +44065,7 @@
         "currency": "CNY",
         "min": 99.99,
         "max": 99.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/hoevolm-he-wo-mu-liu-gou-yi-mao-jia-xiang-mu-90500060/",
         "label": "宜家中国公开参考价",
         "variant": "橡木；57×5×5 cm",
@@ -44138,7 +44135,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/gresla-ge-lei-si-la-dai-ci-xing-gua-gou-duo-se-50634518/",
         "label": "宜家中国公开参考价",
         "variant": "多色；1个双挂钩与3个单挂钩",
@@ -44198,23 +44195,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "实际打开宜家中国产品页面，逐项核对货号、选定规格、材料/功能、使用限制和人民币公开标价；不代表实物品质认证",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 79.99,
         "max": 79.99,
         "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/akerbruk-a-ke-bu-lu-bi-shi-chu-wu-jian-dai-gua-gou-60554078/",
-        "label": "宜家中国公开参考价",
-        "variant": "42×12×26 cm；附4件挂钩",
-        "note": "2026-10-14读取官方公开页面；非实际成交价，库存、配送费和结算价格需购买时核对。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "一套组合同时放小物和挂钥匙，适合狭小门厅集中收纳。",
       "highlights": [
@@ -44278,7 +44274,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/alfta-ai-er-fu-ta-kuang-jia-yong-zi-nian-gua-gou-bai-se-90382844/",
         "label": "宜家中国公开参考价",
         "variant": "白色；2个挂钩及4条胶带",
@@ -44338,23 +44334,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "实际打开宜家中国产品页面，逐项核对货号、选定规格、材料/功能、使用限制和人民币公开标价；不代表实物品质认证",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 49.99,
         "max": 49.99,
         "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/klyket-ke-lu-kai-zhe-die-gua-gou-lu-mi-huang-se-90503596/",
-        "label": "宜家中国公开参考价",
-        "variant": "铝/米黄色；3件套",
-        "note": "2026-10-14读取官方公开页面；非实际成交价，库存、配送费和结算价格需购买时核对。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "不用时可折起，波浪形钩面可挂多个衣架，适合走道或小卧室。",
       "highlights": [
@@ -44408,23 +44403,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "实际打开宜家中国产品页面，逐项核对货号、选定规格、材料/功能、使用限制和人民币公开标价；不代表实物品质认证",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
         "observed_at": "2026-10-14",
-        "url": "https://www.ikea.cn/cn/zh/p/valasjoen-wa-la-xue-en-fang-men-shi-gua-yi-gou-50619947/",
-        "label": "宜家中国公开参考价",
-        "variant": "宽34×高13 cm",
-        "note": "2026-10-14读取官方公开页面；非实际成交价，库存、配送费和结算价格需购买时核对。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "门后挂放毛巾和浴袍，带保护垫，适合需要浴室门后收纳的人。",
       "highlights": [
@@ -44489,7 +44483,7 @@
         "currency": "CNY",
         "min": 24.99,
         "max": 24.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/skoghall-si-ge-ao-zi-nian-gua-gou-du-ge-30567831/",
         "label": "宜家中国公开参考价",
         "variant": "镀铬；3件",
@@ -44560,7 +44554,7 @@
         "currency": "CNY",
         "min": 99.99,
         "max": 99.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/forsa-fu-sa-gong-zuo-deng-du-nie-90146791/",
         "label": "宜家中国公开参考价",
         "variant": "镀镍；高35 cm；不含灯泡",
@@ -44631,7 +44625,7 @@
         "currency": "CNY",
         "min": 59.99,
         "max": 59.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/blasverk-bu-luo-wei-tai-deng-mi-huang-se-10520929/",
         "label": "宜家中国公开参考价",
         "variant": "米黄色；高36 cm；不含灯泡",
@@ -44702,7 +44696,7 @@
         "currency": "CNY",
         "min": 79.99,
         "max": 79.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/noedmast-nuo-de-mao-si-bian-xi-l-ed-deng-dian-chi-gong-dian-dan-fen-hong-se-shen-hui-lu-se-70575914/",
         "label": "宜家中国公开参考价",
         "variant": "淡粉红色/深灰绿色；高26 cm；电池供电",
@@ -44773,7 +44767,7 @@
         "currency": "CNY",
         "min": 29.99,
         "max": 29.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/svallet-si-wa-lei-te-gong-zuo-deng-shen-hui-se-bai-se-90358491/",
         "label": "宜家中国公开参考价",
         "variant": "深灰色/白色；高35 cm；不含灯泡",
@@ -44844,7 +44838,7 @@
         "currency": "CNY",
         "min": 99.99,
         "max": 99.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/fado-fa-duo-tai-deng-bai-se-40096374/",
         "label": "宜家中国公开参考价",
         "variant": "白色；直径25 cm；不含灯泡",
@@ -44914,7 +44908,7 @@
         "currency": "CNY",
         "min": 4.99,
         "max": 4.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/uppsnofsad-wu-pu-nuo-sa-chu-wu-he-tou-ming-bai-se-20644284/",
         "label": "宜家中国公开参考价",
         "variant": "透明白色；25×17 cm；仅盒身",
@@ -44984,7 +44978,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/kuggis-ku-ji-si-fu-gai-chu-wu-he-bai-se-s79561187/",
         "label": "宜家中国公开参考价",
         "variant": "白色；18×26×8 cm；盒与盖组合",
@@ -45053,7 +45047,7 @@
         "currency": "CNY",
         "min": 1.99,
         "max": 1.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/nojig-nuo-yi-ge-shou-na-he-su-liao-mi-huang-se-00477040/",
         "label": "宜家中国公开参考价",
         "variant": "塑料/米黄色；10×10×5 cm",
@@ -45122,7 +45116,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/glis-ge-li-si-fu-gai-chu-wu-he-hong-se-fen-hong-se-huang-se-60604115/",
         "label": "宜家中国公开参考价",
         "variant": "红色 粉红色/黄色；17×10×8 cm；3件",
@@ -45192,7 +45186,7 @@
         "currency": "CNY",
         "min": 39.99,
         "max": 39.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pansartax-pan-sa-ta-fu-gai-chu-wu-he-tou-ming-lan-hui-se-00515023/",
         "label": "宜家中国公开参考价",
         "variant": "透明 蓝灰色；16.5×16.5×16.5 cm",
@@ -45262,7 +45256,7 @@
         "currency": "CNY",
         "min": 79.99,
         "max": 79.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/fjaederharv-fu-ye-de-ha-liang-dou-chu-wu-he-bai-se-30596918/",
         "label": "宜家中国公开参考价",
         "variant": "白色；32×25×16 cm",
@@ -45332,7 +45326,7 @@
         "currency": "CNY",
         "min": 79.99,
         "max": 79.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/fladis-fu-la-di-lan-hai-cao-40322174/",
         "label": "宜家中国公开参考价",
         "variant": "海草；直径25 cm；可折提手",
@@ -45402,7 +45396,7 @@
         "currency": "CNY",
         "min": 14.99,
         "max": 14.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/sockerbit-suo-ke-bi-he-bai-se-70316181/",
         "label": "宜家中国公开参考价",
         "variant": "白色；19×26×15 cm",
@@ -45471,7 +45465,7 @@
         "currency": "CNY",
         "min": 24.99,
         "max": 24.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/tjabbig-xia-bi-ge-lan-kuang-zi-ran-se-60532604/",
         "label": "宜家中国公开参考价",
         "variant": "自然色；直径15×高13 cm",
@@ -45541,7 +45535,7 @@
         "currency": "CNY",
         "min": 49.99,
         "max": 49.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/droenjoens-de-rui-yue-en-xin-pan-bai-se-40428825/",
         "label": "宜家中国公开参考价",
         "variant": "白色；34×24×7 cm；2件",
@@ -45612,7 +45606,7 @@
         "currency": "CNY",
         "min": 99.99,
         "max": 99.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/vattenkar-wa-teng-qia-zhuo-mian-ge-jia-bai-se-00541569/",
         "label": "宜家中国公开参考价",
         "variant": "白色；49×15×36 cm",
@@ -45682,7 +45676,7 @@
         "currency": "CNY",
         "min": 17.99,
         "max": 17.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/fodertrag-fu-de-te-lao-shu-zhuo-bi-zhuang-shou-na-jian-dan-hui-se-40590765/",
         "label": "宜家中国公开参考价",
         "variant": "淡灰色；25×18×15 cm",
@@ -45753,7 +45747,7 @@
         "currency": "CNY",
         "min": 59.99,
         "max": 59.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/havrehoj-ha-le-huo-ping-ban-dian-nao-zhi-jia-00534578/",
         "label": "宜家中国公开参考价",
         "variant": "金属支架；宽12×深16 cm",
@@ -45822,7 +45816,7 @@
         "currency": "CNY",
         "min": 7.99,
         "max": 7.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/lillnaggen-li-na-gen-bo-li-qing-ji-gua-ban-20243597/",
         "label": "宜家中国公开参考价",
         "variant": "长20×宽25.5 cm",
@@ -45891,7 +45885,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/stackstod-si-ta-si-duo-ban-gong-zhuo-shou-na-jian-hong-se-30620145/",
         "label": "宜家中国公开参考价",
         "variant": "红色；32×18×16 cm；带把手",
@@ -45962,7 +45956,7 @@
         "currency": "CNY",
         "min": 59.99,
         "max": 59.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pepprig-pei-pu-li-ge-ji-ya-qing-ji-ping-ban-tuo-ba-hui-se-30569854/",
         "label": "宜家中国公开参考价",
         "variant": "灰色；拖板12×37 cm",
@@ -46032,7 +46026,7 @@
         "currency": "CNY",
         "min": 19.99,
         "max": 19.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pepprig-pei-pu-li-ge-lian-pen-ke-zhe-die-huang-se-40567722/",
         "label": "宜家中国公开参考价",
         "variant": "黄色；直径27×高11 cm",
@@ -46102,7 +46096,7 @@
         "currency": "CNY",
         "min": 59.99,
         "max": 59.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pepprig-pei-pu-li-ge-bo-ji-sao-zhou-hui-se-lu-se-70567631/",
         "label": "宜家中国公开参考价",
         "variant": "灰色/绿色；折叠簸箕",
@@ -46172,7 +46166,7 @@
         "currency": "CNY",
         "min": 9.99,
         "max": 9.99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.ikea.cn/cn/zh/p/pepprig-pei-pu-li-ge-sa-shui-ping-90501432/",
         "label": "宜家中国公开参考价",
         "variant": "55 cL/550 mL；可调喷嘴",
@@ -46241,9 +46235,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 99,
-        "max": 99,
-        "observed_at": "2026-10-14",
+        "min": 109,
+        "max": 109,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/elite-2-%E8%88%92%E9%80%82%E9%80%9F%E5%B9%B2%E4%B8%AD%E7%AD%92%E8%BF%90%E5%8A%A8%E8%A2%9C1-%E5%8F%8C-lne43Ape/HM0285-500",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "暗紫/荧光黄/浅烟灰/黑；1双",
@@ -46258,8 +46252,9 @@
         "结构：足弓板带；中筒"
       ],
       "purchase": {
-        "value": "99元为1双，适合重视关键部位支撑的球场训练；日常替换更看重数量时优先比较多双装。",
-        "checked_at": "2026-10-14",
+        "value": "109元为1双，适合重视关键部位支撑的球场训练；日常替换更看重数量时优先比较多双装。",
+        "upgrade": "109元为1双，适合重视足弓板带支撑与3-D立体针织的球场训练；日常替换更看重数量时优先比较多双装。",
+        "checked_at": "2026-12-10",
         "basis": "按官方公开功能与需求分析的购买建议；不证明品牌最强、实物质量优胜或销量排名",
         "source_urls": [
           "https://www.nike.com.cn/t/elite-2-%E8%88%92%E9%80%82%E9%80%9F%E5%B9%B2%E4%B8%AD%E7%AD%92%E8%BF%90%E5%8A%A8%E8%A2%9C1-%E5%8F%8C-lne43Ape/HM0285-500"
@@ -46313,9 +46308,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 69,
-        "max": 69,
-        "observed_at": "2026-10-14",
+        "min": 109,
+        "max": 109,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/everyday-lightweight-%E9%80%9F%E5%B9%B2%E4%B8%AD%E7%AD%92%E8%AE%AD%E7%BB%83%E8%A2%9C3-%E5%8F%8C-d9vLkAkW/SX7676-903",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "多色；3双",
@@ -46330,8 +46325,9 @@
         "结构：中筒、罗纹袜口、足弓板带"
       ],
       "purchase": {
-        "value": "69元含3双，导湿与足弓板带适合日常训练和轮换清洗。",
-        "checked_at": "2026-10-14",
+        "value": "109元含3双，导湿与足弓板带适合日常训练和轮换清洗。",
+        "upgrade": "109元3双，适合需要Dri-FIT导湿、罗纹袜口与足弓板带的日常训练和轮换清洗；只求最便宜的3双装，可比较其他基础款。",
+        "checked_at": "2026-12-10",
         "basis": "按官方公开功能与需求分析的购买建议；不证明品牌最强、实物质量优胜或销量排名",
         "source_urls": [
           "https://www.nike.com.cn/t/everyday-lightweight-%E9%80%9F%E5%B9%B2%E4%B8%AD%E7%AD%92%E8%AE%AD%E7%BB%83%E8%A2%9C3-%E5%8F%8C-d9vLkAkW/SX7676-903"
@@ -46375,23 +46371,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 89,
         "max": 89,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/club-%E9%92%A5%E5%8C%99%E6%89%A3-D7W2Zrus/HF3594-083",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "足球灰/古典绿/白色；1个",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Club 钥匙扣，核对范围为款式HF3594-083及所列规格。",
       "highlights": [
@@ -46445,23 +46440,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 79,
         "max": 79,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/club-%E6%8C%82%E7%BB%B3-HqplEnKQ/HF3596-312",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "古典绿/粉白/白色；1条",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Club 挂绳，核对范围为款式HF3596-312及所列规格。",
       "highlights": [
@@ -46524,9 +46518,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 79,
-        "max": 79,
-        "observed_at": "2026-10-14",
+        "min": 99,
+        "max": 99,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/nikegrip-studio-%E5%A5%B3%E5%AD%90%E9%80%9F%E5%B9%B2%E8%AE%AD%E7%BB%83%E6%B5%85%E5%8F%A3%E8%A2%9C1-%E5%8F%8C-MaCojJNx/SK0113-570",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "宝石蓝/青石蓝/黑/白色；1双",
@@ -46585,23 +46579,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 99,
         "max": 99,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/kobe-bryant-nike-dri-fit-%E7%A7%91%E6%AF%94%E9%80%9F%E5%B9%B2%E7%AF%AE%E7%90%83%E8%87%82%E5%B8%A61-%E5%8F%AA-qpdEGcCi/IW7957-027",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "黑/白色/白色；1只",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Kobe Bryant Nike Dri-FIT 速干篮球臂带（1 只），核对范围为款式IW7957-027及所列规格。",
       "highlights": [
@@ -46664,7 +46657,7 @@
         "currency": "CNY",
         "min": 79,
         "max": 79,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/core-swoosh-%E5%A9%B4%E7%AB%A5%E8%BF%90%E5%8A%A8%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-6wCxAPiQ/CU3604-664",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "多色/泡沫粉；婴童；3双",
@@ -46723,23 +46716,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 99,
         "max": 99,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/snow-day-%E5%B9%BC%E7%AB%A5%E4%B8%AD%E7%AD%92%E8%BF%90%E5%8A%A8%E8%A2%9C3-%E5%8F%8C-RQlP9WXC/IQ2821-126",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "沙堆白；幼童；3双",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Snow Day 幼童中筒运动袜（3 双），核对范围为款式IQ2821-126及所列规格。",
       "highlights": [
@@ -46801,9 +46793,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 59,
-        "max": 59,
-        "observed_at": "2026-10-14",
+        "min": 89,
+        "max": 89,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/everyday-plus-%E5%A4%A7%E7%AB%A5%E8%88%92%E9%80%82%E9%80%9F%E5%B9%B2%E4%B8%AD%E7%AD%92%E8%BF%90%E5%8A%A8%E8%A2%9C3-%E5%8F%8C-btV0gZ9t/HM6946-901",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "多色；大童；3双",
@@ -46865,23 +46857,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 89,
         "max": 89,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/everyday-elevated-%E9%80%9F%E5%B9%B2%E8%BF%90%E5%8A%A8%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-JEn4HX8T/IH8523-906",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "多色；短袜；3双",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Everyday Elevated 速干运动短袜（3 双），核对范围为款式IH8523-906及所列规格。",
       "highlights": [
@@ -46945,9 +46936,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 69,
-        "max": 69,
-        "observed_at": "2026-10-14",
+        "min": 109,
+        "max": 109,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/everyday-lightweight-%E9%80%9F%E5%B9%B2%E8%AE%AD%E7%BB%83%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-weuzQ5N5/SX7677-906",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "多色；短袜；3双",
@@ -46962,8 +46953,9 @@
         "结构：罗纹袜口；足弓板带"
       ],
       "purchase": {
-        "value": "69元3双，适合偏好短袜与日常导湿的训练者，轮换成本低于单双装。",
-        "checked_at": "2026-10-14",
+        "value": "109元3双，适合偏好短袜与日常导湿的训练者，轮换成本低于单双装。",
+        "upgrade": "109元3双，适合偏好短袜、需要Dri-FIT导湿与足弓板带的训练者，轮换成本低于单双装；只求最便宜的短袜3双装可比较其他基础款。",
+        "checked_at": "2026-12-10",
         "basis": "按官方公开功能与需求分析的购买建议；不证明品牌最强、实物质量优胜或销量排名",
         "source_urls": [
           "https://www.nike.com.cn/t/everyday-lightweight-%E9%80%9F%E5%B9%B2%E8%AE%AD%E7%BB%83%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-weuzQ5N5/SX7677-906"
@@ -47016,9 +47008,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 99,
-        "max": 99,
-        "observed_at": "2026-10-14",
+        "min": 119,
+        "max": 119,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/jordan-everyday-%E9%80%9F%E5%B9%B2%E8%BF%90%E5%8A%A8%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-d3lxurQR/DX9655-100",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "多色/黑；3双",
@@ -47033,8 +47025,9 @@
         "材质：聚酯纤维/其他纤维；罗纹含氨纶"
       ],
       "purchase": {
-        "value": "99元3双，适合重视足底加厚和足背通风的训练；按鞋内空间试配。",
-        "checked_at": "2026-10-14",
+        "value": "119元3双，适合重视足底加厚和足背通风的训练；按鞋内空间试配。",
+        "upgrade": "119元3双，适合重视足底加厚、足背通风与足弓包覆的训练；按鞋内空间试配，只求最便宜的短袜3双装可比较其他基础款。",
+        "checked_at": "2026-12-10",
         "basis": "按官方公开功能与需求分析的购买建议；不证明品牌最强、实物质量优胜或销量排名",
         "source_urls": [
           "https://www.nike.com.cn/t/jordan-everyday-%E9%80%9F%E5%B9%B2%E8%BF%90%E5%8A%A8%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-d3lxurQR/DX9655-100"
@@ -47085,9 +47078,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 89,
-        "max": 89,
-        "observed_at": "2026-10-14",
+        "min": 99,
+        "max": 99,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/jordan-americana-%E5%A9%B4%E7%AB%A5%E8%BF%90%E5%8A%A8%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-5k6qMPsH/IZ7518-657",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "大学红；婴童；3双",
@@ -47154,9 +47147,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 69,
-        "max": 69,
-        "observed_at": "2026-10-14",
+        "min": 79,
+        "max": 79,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/jordan-%E5%A4%A7%E7%AB%A5%E6%9D%A1%E7%BA%B9%E7%9F%AD%E8%A2%9C3-%E5%8F%8C-28gpnsoj/HM4781-010",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "黑；大童；3双",
@@ -47217,23 +47210,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 89,
         "max": 89,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/skills-%E7%AF%AE%E7%90%83-zTtCrbHZ/BB0634-563",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "紫红/透明粉/黑/电子绿；3号",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Skills 3号篮球，核对范围为款式BB0634-563及所列规格。",
       "highlights": [
@@ -47289,23 +47281,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 99,
         "max": 99,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/skills-%E8%B6%B3%E7%90%83-um4YuOAr/IQ0648-100",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "白色/亮深红/煤黑/黑；1号",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Skills 1号足球，核对范围为款式IQ0648-100及所列规格。",
       "highlights": [
@@ -47358,23 +47349,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 99,
         "max": 99,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/kobe-nike-dri-fit-%E7%A7%91%E6%AF%94%E9%80%9F%E5%B9%B2%E7%AF%AE%E7%90%83%E5%A4%B4%E5%B8%A61-%E6%9D%A1-iI2XpJeQ/IW7960-027",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "黑/白色/白色；1条",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Kobe Nike Dri-FIT 速干篮球头带（1 条），核对范围为款式IW7960-027及所列规格。",
       "highlights": [
@@ -47427,23 +47417,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 79,
         "max": 79,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/swoosh-classic-%E6%8A%A4%E8%85%951-%E5%AF%B9-KIXObTU8",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "黑/白色；1对",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Swoosh Classic 毛圈护腕（1 对），核对范围为款式II5301-010及所列规格。",
       "highlights": [
@@ -47507,7 +47496,7 @@
         "currency": "CNY",
         "min": 99,
         "max": 99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/everyday-elevated-%E9%80%9F%E5%B9%B2%E9%AB%98%E7%AD%92%E8%BF%90%E5%8A%A8%E8%A2%9C1-%E5%8F%8C-nHw7SwR6/IO1846-100",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "白色/浅银灰；高筒；1双",
@@ -47576,7 +47565,7 @@
         "currency": "CNY",
         "min": 99,
         "max": 99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/academy-%E9%80%9F%E5%B9%B2%E9%AB%98%E7%AD%92%E8%B6%B3%E7%90%83%E8%A2%9C1-%E5%8F%8C-pmUGWjAM/SX4120-402",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "校园宝蓝/白色；1双",
@@ -47637,23 +47626,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 129,
         "max": 129,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/pacer-dri-fit-%E9%80%9F%E5%B9%B2%E8%B7%91%E6%AD%A5%E6%89%8B%E5%A5%971-%E5%89%AF-tFzvBaZU/HM9024-318",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "梦幻绿/银；1副",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Pacer Dri-FIT 速干跑步手套（1 副），核对范围为款式HM9024-318及所列规格。",
       "highlights": [
@@ -47707,23 +47695,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 109,
         "max": 109,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/refuel-0-95l-%E6%8C%A4%E5%8E%8B%E5%BC%8F%E6%B0%B4%E5%A3%B6-HRbCqbSI/IR8702-069",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "黑/黑/黑/白色；0.95L",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Refuel 0.95L 挤压式水壶，核对范围为款式IR8702-069及所列规格。",
       "highlights": [
@@ -47778,23 +47765,22 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开Nike中国大陆具体商品页，逐条核对款式、材质或结构、使用限制和未划线CNY标价；非实物质量测评",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 109,
         "max": 109,
         "observed_at": "2026-10-14",
-        "url": "https://www.nike.com.cn/t/club-%E6%94%B6%E7%BA%B3%E8%A2%8B%E5%BC%8F%E9%92%B1%E5%8C%85-yegLEaH8/IQ6092-138",
-        "label": "Nike中国大陆公开标价（未划线）",
-        "variant": "粉白/古典绿/白色；1个",
-        "note": "不含另外的配送费；促销价与建议零售价分开，实际成交以结算页为准。"
+        "url": null
       },
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "Nike Club 收纳袋式钱包，核对范围为款式IQ6092-138及所列规格。",
       "highlights": [
@@ -47857,7 +47843,7 @@
         "currency": "CNY",
         "min": 139,
         "max": 139,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/nikecourt-%E9%80%9F%E5%B9%B2%E7%BD%91%E7%90%83%E5%A4%B4%E5%B8%A61-%E6%9D%A1-eIZQJiWj/DD4490-374",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "薄荷绿/黑；1条",
@@ -47924,9 +47910,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 169,
-        "max": 169,
-        "observed_at": "2026-10-14",
+        "min": 199,
+        "max": 199,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/club-premier-%E8%BD%AF%E9%A1%B6%E8%B6%B3%E7%90%83%E8%BF%90%E5%8A%A8%E5%B8%BD-eXQL5Re8/IV7540-065",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "冷灰/黑/白色；软顶",
@@ -47997,7 +47983,7 @@
         "currency": "CNY",
         "min": 169,
         "max": 169,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/dri-fit-adv-ace-%E7%B1%B3%E6%8B%89%E5%90%8C%E6%AC%BE%E9%80%9F%E5%B9%B2%E9%81%AE%E9%98%B3%E5%B8%BD-tdKbG9",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "黑/煤黑/白色；短帽檐可调节",
@@ -48067,7 +48053,7 @@
         "currency": "CNY",
         "min": 159,
         "max": 159,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/kobe-signature-%E7%A7%91%E6%AF%94%E7%AF%AE%E7%90%83-V6jX9XJr/IW8002-039",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "灰绿/白色/白色/梦幻绿；7号",
@@ -48139,7 +48125,7 @@
         "currency": "CNY",
         "min": 189,
         "max": 189,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/infinity-gametack-%E5%AE%A4%E5%86%85-%E6%88%B7%E5%A4%96%E7%AF%AE%E7%90%83-6zJDCpgE/IW7923-855",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "暗琥珀黄/黑/金属银/黑；球号需下单核对",
@@ -48207,9 +48193,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 169,
-        "max": 169,
-        "observed_at": "2026-10-14",
+        "min": 129,
+        "max": 129,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/dri-fit-2-%E8%BD%BB%E4%BE%BF%E5%9E%8B%E9%98%B2%E6%99%92%E9%80%9F%E5%B9%B2%E8%B7%91%E6%AD%A5%E6%8A%A4%E8%87%821-%E5%89%AF-dkMrw4/DX7120-318",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "梦幻绿/银；1副",
@@ -48278,7 +48264,7 @@
         "currency": "CNY",
         "min": 129,
         "max": 129,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/pitch-%E8%B6%B3%E7%90%83-Qu8i8mho/IQ0646-710",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "黄色/橙红/紫色/黑；球号需下单核对",
@@ -48345,9 +48331,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 129,
-        "max": 129,
-        "observed_at": "2026-10-14",
+        "min": 149,
+        "max": 149,
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/pro-%E9%80%9F%E5%B9%B2%E8%AE%AD%E7%BB%83%E8%84%9A%E8%B8%9D%E6%8A%A4%E5%A5%971-%E5%8F%AA-DVQ6cILl/DA6929-010",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "黑/白色；1只",
@@ -48419,7 +48405,7 @@
         "currency": "CNY",
         "min": 109,
         "max": 109,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.nike.com.cn/t/everyday-elevated-%E9%80%9F%E5%B9%B2%E4%B8%AD%E7%AD%92%E8%BF%90%E5%8A%A8%E8%A2%9C3-%E5%8F%8C-H1jNtaap/HQ4335-915",
         "label": "Nike中国大陆公开标价（未划线）",
         "variant": "多色；中筒；3双",
@@ -48477,28 +48463,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开原厂产品页，逐项核对具体型号、公开规格、适用范围及人民币标价；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 88,
         "max": 88,
         "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/scientific-calculators/product.FX-82CN-CW-2/",
-        "label": "原厂中国官网公开参考价",
-        "variant": "中文黑色；附硬质保护壳",
-        "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
+        "url": null
       },
       "limits": [
         "官网价格为公开参考价，不代表所有销售渠道的成交价。",
         "此记录核对具体型号与所列版本，其他后缀配色未作为独立新品。",
         "考试是否准许该具体型号必须查对应考试规则；无编程功能不等于任何考试均可使用。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "88元已涵盖三角函数、统计和函数表格；常规科学计算优先这一款，仅有方程求解等实际需要再升级。",
       "highlights": [
@@ -48558,28 +48543,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开原厂产品页，逐项核对具体型号、公开规格、适用范围及人民币标价；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 88,
         "max": 88,
         "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/basic-calculators/product.MS-20UC-PK/",
-        "label": "原厂中国官网公开参考价",
-        "variant": "粉色，12位 Mini Just款",
-        "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
+        "url": null
       },
       "limits": [
         "官网价格为公开参考价，不代表所有销售渠道的成交价。",
         "此记录核对具体型号与所列版本，其他后缀配色未作为独立新品。",
         "面向基础或商务计算；不能替代科学函数计算器。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "88元提供时间与税率计算，适合兼顾日常记账和工时核算；只做四则运算可选42元MX-12B。",
       "highlights": [
@@ -48639,28 +48623,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开原厂产品页，逐项核对具体型号、公开规格、适用范围及人民币标价；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 42,
         "max": 42,
         "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/basic-calculators/product.MX-12B-LB/",
-        "label": "原厂中国官网公开参考价",
-        "variant": "浅蓝色，12位 Mini Desk款",
-        "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
+        "url": null
       },
       "limits": [
         "官网价格为公开参考价，不代表所有销售渠道的成交价。",
         "此记录核对具体型号与所列版本，其他后缀配色未作为独立新品。",
         "面向基础或商务计算；不能替代科学函数计算器。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "42元可完成日常四则与百分比计算，体积适合小桌面；不需要科学函数或税率专键时预算较省。",
       "highlights": [
@@ -48728,9 +48711,9 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 99,
-        "max": 99,
-        "observed_at": "2026-10-14",
+        "min": 89,
+        "max": 89,
+        "observed_at": "2026-12-10",
         "url": "https://www.casio.com.cn/basic-calculators/product.GY-120-RD/",
         "label": "原厂中国官网公开参考价",
         "variant": "红色，金属面板台式款",
@@ -48801,28 +48784,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开原厂产品页，逐项核对具体型号、公开规格、适用范围及人民币标价；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 59,
         "max": 59,
         "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/basic-calculators/product.AX-120B/",
-        "label": "原厂中国官网公开参考价",
-        "variant": "12位 Compact Desk款",
-        "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
+        "url": null
       },
       "limits": [
         "官网价格为公开参考价，不代表所有销售渠道的成交价。",
         "此记录核对具体型号与所列版本，其他后缀配色未作为独立新品。",
         "面向基础或商务计算；不能替代科学函数计算器。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "59元含总计GT和舍入选择器，适合连续汇总费用；比只含基础记忆的款式更方便记账。",
       "highlights": [
@@ -48882,28 +48864,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开原厂产品页，逐项核对具体型号、公开规格、适用范围及人民币标价；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 69,
         "max": 69,
         "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/basic-calculators/product.GX-12B/",
-        "label": "原厂中国官网公开参考价",
-        "variant": "12位台式款",
-        "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
+        "url": null
       },
       "limits": [
         "官网价格为公开参考价，不代表所有销售渠道的成交价。",
         "此记录核对具体型号与所列版本，其他后缀配色未作为独立新品。",
         "面向基础或商务计算；不能替代科学函数计算器。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "69元提供项目计数器及较大台式布局，适合一边录入多笔金额一边核对笔数。",
       "highlights": [
@@ -48973,7 +48954,7 @@
         "currency": "CNY",
         "min": 99,
         "max": 99,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.casio.com.cn/basic-calculators/product.DY-120-RDG/",
         "label": "原厂中国官网公开参考价",
         "variant": "赤金色，金属面板台式款",
@@ -49045,28 +49026,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "完整打开原厂产品页，逐项核对具体型号、公开规格、适用范围及人民币标价；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 179,
         "max": 179,
         "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/basic-calculators/product.DS-2D/",
-        "label": "原厂中国官网公开参考价",
-        "variant": "黑色，12位金属面板台式款",
-        "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
+        "url": null
       },
       "limits": [
         "官网价格为公开参考价，不代表所有销售渠道的成交价。",
         "此记录核对具体型号与所列版本，其他后缀配色未作为独立新品。",
         "面向基础或商务计算；不能替代科学函数计算器。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "若每天频繁核对税率、汇率和多笔账目，179元换来对应专用计算功能及防滑结构；偶尔记账选百元内基础款更划算。",
       "highlights": [
@@ -49136,7 +49116,7 @@
         "currency": "CNY",
         "min": 67,
         "max": 67,
-        "observed_at": "2026-10-14",
+        "observed_at": "2026-12-10",
         "url": "https://www.casio.com.cn/basic-calculators/product.DX-120B/",
         "label": "原厂中国官网公开参考价",
         "variant": "12位金属面板台式款",
@@ -49217,8 +49197,8 @@
         "currency": "CNY",
         "min": 99,
         "max": 99,
-        "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/scientific-calculators/product.FC-01A/",
+        "observed_at": "2026-12-10",
+        "url": "https://post.smzdm.com/p/avgwkdn9/",
         "label": "原厂中国官网公开参考价",
         "variant": "黑色；附滑盖式外壳",
         "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
@@ -49296,10 +49276,10 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 128,
-        "max": 128,
-        "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/scientific-calculators/product.FX-95CN-CW-2/",
+        "min": 125,
+        "max": 125,
+        "observed_at": "2026-12-10",
+        "url": "https://wiki.smzdm.com/jisuanqi/",
         "label": "原厂中国官网公开参考价",
         "variant": "中文黑色；附硬质保护壳",
         "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
@@ -49377,10 +49357,10 @@
       "price": {
         "kind": "documented",
         "currency": "CNY",
-        "min": 228,
-        "max": 228,
-        "observed_at": "2026-10-14",
-        "url": "https://www.casio.com.cn/scientific-calculators/product.FX-999CN-CW-2/",
+        "min": 178,
+        "max": 178,
+        "observed_at": "2026-12-10",
+        "url": "https://liwuzhijia.cn/gift/6598",
         "label": "原厂中国官网公开参考价",
         "variant": "中文黑色；附硬质保护壳",
         "note": "所选具体型号或SKU的公开标价；库存、运费、渠道优惠和最终成交价另行确认。"
@@ -49464,8 +49444,8 @@
         "currency": "CNY",
         "min": 4,
         "max": 4,
-        "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/72881",
+        "observed_at": "2026-12-10",
+        "url": "https://wiki.m.smzdm.com/p/qry3d8m/",
         "label": "MUJI中国官方商城所选SKU公开标价",
         "variant": "0.5㎜・黑色；0.5㎜；SKU 4550344084731",
         "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
@@ -49546,27 +49526,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 4,
         "max": 4,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/89180",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "棕色；横线 32张 A6；SKU 4550344864265",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "A6横线记录本。 4元的A6横线32张杂记本适合随手记录，尺寸便携；需要长期存档的大容量本册则另选。",
       "highlights": [
@@ -49634,28 +49613,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 7,
         "max": 7,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/72853",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "0.5㎜・黑色；0.5㎜；SKU 4550344084373",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "含小部件，避免儿童吞食；按包装所列适龄与使用说明操作。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "笔帽式凝胶中性墨水圆珠笔。 7元黑色0.5mm笔帽式中性笔适合日常书写，喜欢盖帽操作时再选这一款。",
       "highlights": [
@@ -49724,28 +49702,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 7,
         "max": 7,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/72824",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "0.5㎜・黑色；0.5㎜；SKU 4550344084175",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "含小部件，避免儿童吞食；按包装所列适龄与使用说明操作。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "按压式凝胶中性墨水圆珠笔。 7元黑色0.5mm按压式中性笔方便单手出笔，适合课间、会议频繁记录。",
       "highlights": [
@@ -49814,27 +49791,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 4,
         "max": 4,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/50354",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "黑；小/硬；SKU 4945247421347",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "小号硬质塑料橡皮。 4元小号硬质橡皮便于放进笔袋，适合普通铅笔修改；擦除效果还需结合纸张与笔芯。",
       "highlights": [
@@ -49904,27 +49880,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 8,
         "max": 8,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/39360",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "灰白 型号:8A65013；数量1个；SKU 4550002553210",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "单面透明文件夹。 8元单面透明文件夹用于辨认和分类纸张；保密文件不宜通过透明面暴露内容。",
       "highlights": [
@@ -49993,27 +49968,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 5,
         "max": 5,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/98854",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "其他；150mm；SKU 4550584835841",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "150mm透明亚克力尺。 5元的150mm透明尺便于看到下方文字与线条，适合日常标线与尺寸粗测。",
       "highlights": [
@@ -50081,28 +50055,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 5,
         "max": 5,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/73858",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "8g；SKU 4550182847901",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "不可食用，避免接触眼睛；若不慎入眼应按原厂说明冲洗。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "PVP胶棒8g。 5元8g胶棒用于日常纸张粘贴，轻便易携带；不能替代结构胶或防水胶。",
       "highlights": [
@@ -50172,28 +50145,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 8,
         "max": 8,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/98861",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "透明；85X85X2mm；SKU 4550584835810",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "存在功能性锐利边缘和尖端；不适合6岁以下儿童使用，按原厂警示妥善放置。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "85×85×2mm透明亚克力三角尺。 8元小尺寸透明三角尺适合学习绘图和辅助作线，透明主体便于定位。",
       "highlights": [
@@ -50263,28 +50235,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 8,
         "max": 8,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/98853",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "透明；90X2mm；SKU 4550584835827",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "存在功能性锐利边缘和尖端；不适合6岁以下儿童使用，按原厂警示妥善放置。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "90×2mm透明亚克力量角器。 8元透明量角器便于对齐角的顶点与边，适合课堂角度学习；不能当高精度测量仪。",
       "highlights": [
@@ -50352,27 +50323,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 9,
         "max": 9,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/89272",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "黑色；SKU 4550344902660",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "黑色白板笔。 9元黑色白板笔用于适用白板的临时记录；先在边角试写，确认板面可擦性。",
       "highlights": [
@@ -50439,28 +50409,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 9,
         "max": 9,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/39407",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "SKU 4550002555771",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "官方可读取结构化资料未确认纸张张数与尺寸，包装数量须在购买页或实物包装补核。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "纸质折纸用品。 9元纸质折纸用于手工与折叠练习；本次资料未确认张数，购买时先查看包装。",
       "highlights": [
@@ -50529,27 +50498,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 9,
         "max": 9,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/39400",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "黑色；细/黑色；SKU 4550002555658",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "细款黑色油性双头记号笔。 9元油性双头设计方便不同粗细标记；不可把它当可擦白板笔使用。",
       "highlights": [
@@ -50627,8 +50595,8 @@
         "currency": "CNY",
         "min": 10,
         "max": 10,
-        "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/103620",
+        "observed_at": "2026-12-10",
+        "url": "https://dir.jd.com/guide/jd-geo-guide-wu-yin-liang-pin-zi-dong-qian-bi-v1",
         "label": "MUJI中国官方商城所选SKU公开标价",
         "variant": "半透明；0.5mm；SKU 4550723017046",
         "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
@@ -50707,27 +50675,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 10,
         "max": 10,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/101301",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "黑色；0.5mm；SKU 4550583768157",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "0.5mm黑色油性圆珠笔。 10元0.5mm黑色油性笔可用于日常记录；先确认你更喜欢油性墨水还是凝胶墨水。",
       "highlights": [
@@ -50795,28 +50762,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 10,
         "max": 10,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/95700",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "芥末黄；其他；SKU 4550583693510",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "含小部件，避免儿童吞食；按包装所列适龄与使用说明操作。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "芥末黄色笔帽式口袋彩色标记笔。 10元口袋标记笔适合重点区分和随身携带；显色与是否透纸取决于实际纸张。",
       "highlights": [
@@ -50895,8 +50861,8 @@
         "currency": "CNY",
         "min": 10,
         "max": 10,
-        "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/94235",
+        "observed_at": "2026-12-10",
+        "url": "https://www.threads.com/@kilestvt3/post/DfypV_wGAVE",
         "label": "MUJI中国官方商城所选SKU公开标价",
         "variant": "黑色；0.5mm；SKU 4550583693275",
         "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
@@ -50975,27 +50941,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 10,
         "max": 10,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/74755",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "银色；25mm/12个；SKU 4550344072912",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "25mm金属票夹12个。 10元含25mm票夹12个，适合多组纸张分类固定；容量应按实际纸厚选择。",
       "highlights": [
@@ -51063,28 +51028,27 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 10,
         "max": 10,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/6323",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "其他；白；SKU 4548076369479",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。",
         "存在功能性锐边和尖端，请谨慎操作。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "白色便携卷笔刀。 10元卷笔刀用于普通铅笔削尖，适合放在笔袋中备用；刀口有锐边，应谨慎使用。",
       "highlights": [
@@ -51154,27 +51118,26 @@
         "checked_at": "2026-10-14"
       },
       "review": {
-        "status": "documented",
-        "checked_at": "2026-10-14",
-        "method": "读取原厂网络商城公开产品数据接口，完整核对商品编号、系列型号、所选SKU、规格、警示和SKU人民币价格；未做实物测试",
+        "status": "pending",
+        "checked_at": "2026-10-11",
+        "issues": [
+          "近期价格未取得当期证据"
+        ],
         "physical_tested": false
       },
       "price": {
-        "kind": "documented",
+        "kind": "historical",
         "currency": "CNY",
         "min": 12,
         "max": 12,
         "observed_at": "2026-10-14",
-        "url": "https://www.muji.com.cn/cn/store/commodity/107856",
-        "label": "MUJI中国官方商城所选SKU公开标价",
-        "variant": "深灰色；小 长170×宽51×高20 mm；SKU 4548076738879",
-        "note": "读取官方商城所选SKU price字段；不是系列最低价或初上市价，采用上海区域的公开报价，库存和配送费另核。"
+        "url": null
       },
       "limits": [
         "只核对所列SKU，其他笔径、尺寸、颜色和包装价格不直接套用。",
         "公开价格读取官方商城上海配送区域数据；不同地区库存与运费另行确认。"
       ],
-      "isNew": true,
+      "isNew": false,
       "updated_at": "2026-10-14",
       "overview": "深灰小号横型聚丙烯笔盒。 12元小号170×51×20mm笔盒用于基本笔具整理；较长或粗大的工具先核对内部空间。",
       "highlights": [

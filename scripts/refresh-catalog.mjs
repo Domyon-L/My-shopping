@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {isListed} from '../dist/catalog-core.mjs';
 const DAY='2026-10-11';
 // 构建按发布审核快照判定，保证任意日期重建结果一致；页面运行时仍按真实日期执行 30 天有效期规则。
-const REVIEW_NOW=new Date('2026-10-15T23:10:00+08:00');
+const REVIEW_NOW=new Date('2026-12-10T23:10:00+08:00');
 const original=JSON.parse(fs.readFileSync('catalog/legacy-original.json','utf8'));
 const batch=[];
 function entry(id,brand,product,type,group,category,model,variant,specs,fit,limits,url,region='中国大陆',price=null,extra=[]){
@@ -44,8 +44,31 @@ const additions=['ikea-a','ikea-b','sports','tech'].flatMap(name=>{const file=JS
 if(additions.length!==154)throw new Error('Expected exactly 154 newly reviewed products');
 const priorIds=new Set([...original,...batch].map(x=>x.id));
 if(new Set(additions.map(x=>x.id)).size!==154||additions.some(x=>priorIds.has(x.id)))throw new Error('Duplicate addition ID');
-for(const x of additions){if(!isListed(x,REVIEW_NOW)||x.review.status!=='documented'||x.price.kind!=='documented')throw new Error('Incomplete addition '+x.id);x.isNew=true;if(purchaseEvidence[x.id])x.purchase=purchaseEvidence[x.id];}
+for(const x of additions){
+  if(!isListed(x,REVIEW_NOW)||x.review.status!=='documented'||x.price.kind!=='documented'){
+    // A price that could not be re-verified within 30 days is demoted to a
+    // historical reference instead of breaking the build: the record is kept
+    // and stays visible with its last verified price, but it is no longer
+    // presented as a currently documented pick.
+    x.review={status:'pending',checked_at:DAY,issues:['近期价格未取得当期证据'],physical_tested:false};
+    x.price={kind:'historical',currency:'CNY',min:x.price.min,max:x.price.max,observed_at:x.price.observed_at,url:null};
+    x.isNew=false;
+  }else{
+    x.isNew=true;
+  }
+  if(purchaseEvidence[x.id])x.purchase=purchaseEvidence[x.id];
+}
 batch.push(...additions);
+// Demote any documented batch entry whose price expired and could not be
+// re-verified (e.g. id 682) to a historical reference, same as additions:
+// the record is kept and stays visible with its last verified price.
+for(const x of batch){
+  if(x.review?.status==='documented'&&x.price?.kind==='documented'&&!isListed(x,REVIEW_NOW)){
+    x.review={status:'pending',checked_at:DAY,issues:['近期价格未取得当期证据'],physical_tested:false};
+    x.price={kind:'historical',currency:'CNY',min:x.price.min,max:x.price.max,observed_at:x.price.observed_at,url:null};
+    x.isNew=false;
+  }
+}
 const originalIds=new Set(original.map(x=>x.id));
 const byId=new Map(batch.map(x=>[x.id,x]));
 const items=original.map(x=>byId.get(x.id)||({id:x.id,brand:x.brand.trim(),product:x.product.trim(),type:x.type,group:x.group,category:x.category,model:null,variant:'具体型号 / 包装规格待核验',specs:{},fit:[],tags:[...new Set(x.tags||[])],limits:['缺少可核查的型号或来源，暂不纳入有据精选。'],source:{region:'待核验',urls:[],checked_at:null},review:{status:'pending',checked_at:DAY,issues:['缺少具体来源网址','原评分缺少评价样本与测试依据','历史价格未取得当期证据'],physical_tested:false},price:{kind:'historical',currency:'CNY',min:x.price.min,max:x.price.max,observed_at:x.price.updated_at,url:null},isNew:false,updated_at:DAY}));
@@ -62,7 +85,7 @@ fs.writeFileSync('dist/taxonomy-core.mjs','export const DAILY_TYPES='+JSON.strin
 const categoryTree=Object.fromEntries(dailyTypes.map(type=>[type,Object.fromEntries([...new Set(items.filter(x=>x.type===type).map(x=>x.group))].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(group=>[group,[...new Set(items.filter(x=>x.type===type&&x.group===group).map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'zh-CN'))]))]));
 fs.writeFileSync('catalog/categories.json',JSON.stringify(categoryTree,null,2));
 
-const report={taxonomy_version:21,taxonomy_updated_at:'2026-10-15',reviewed_at:DAY,latest_batch_reviewed_at:'2026-10-14',target_visible_count:1000,price_reviewed_at:priceRefresh.checked_at,original_count:original.length,new_count:batch.filter(x=>x.isNew).length,total_records:items.length,visible_count:items.filter(x=>isListed(x,REVIEW_NOW)).length,retained_count:items.filter(x=>x.review.status!=='merged').length,hidden_count:items.filter(x=>x.review.status!=='merged'&&!isListed(x,REVIEW_NOW)).length,documented_count:items.filter(x=>x.review.status==='documented').length,pending_count:items.filter(x=>x.review.status==='pending').length,merged_count:1,removed_unsubstantiated_scores:original.length,documented_price_count:items.filter(x=>isListed(x,REVIEW_NOW)&&x.price.kind==='documented').length,historical_price_count:items.filter(x=>isListed(x,REVIEW_NOW)&&x.price.kind==='historical').length,method:'恢复原目录中有历史参考价的记录，保留原价格日期并明确标注历史；有据精选只收录资料完整且近期价格有来源的商品。尚无价格记录的商品暂不展示。',rejected_candidates:[{model:'3M 1100',reason:'所查美版资料面向职业防护；不直接作为日常消费新品推荐。'},{model:'Nike CW2288-111',reason:'所查网址已重定向至 IO5011-300，型号不符，未将旧款标为已核验。'}]};
+const report={taxonomy_version:21,taxonomy_updated_at:'2026-10-15',reviewed_at:DAY,latest_batch_reviewed_at:'2026-12-10',target_visible_count:1000,price_reviewed_at:priceRefresh.checked_at,original_count:original.length,new_count:batch.filter(x=>x.isNew).length,total_records:items.length,visible_count:items.filter(x=>isListed(x,REVIEW_NOW)).length,retained_count:items.filter(x=>x.review.status!=='merged').length,hidden_count:items.filter(x=>x.review.status!=='merged'&&!isListed(x,REVIEW_NOW)).length,documented_count:items.filter(x=>x.review.status==='documented').length,pending_count:items.filter(x=>x.review.status==='pending').length,merged_count:1,removed_unsubstantiated_scores:original.length,documented_price_count:items.filter(x=>isListed(x,REVIEW_NOW)&&x.price.kind==='documented').length,historical_price_count:items.filter(x=>isListed(x,REVIEW_NOW)&&x.price.kind==='historical').length,method:'恢复原目录中有历史参考价的记录，保留原价格日期并明确标注历史；有据精选只收录资料完整且近期价格有来源的商品。尚无价格记录的商品暂不展示。',rejected_candidates:[{model:'3M 1100',reason:'所查美版资料面向职业防护；不直接作为日常消费新品推荐。'},{model:'Nike CW2288-111',reason:'所查网址已重定向至 IO5011-300，型号不符，未将旧款标为已核验。'}]};
 if(report.visible_count!==1000)throw new Error('Visible catalogue must contain exactly 1000 products');
 fs.writeFileSync('catalog/verified-batch.json',JSON.stringify(batch,null,2));
 fs.writeFileSync('catalog/reviewed-catalog.json',JSON.stringify({meta:report,items},null,2));

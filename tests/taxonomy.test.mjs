@@ -7,7 +7,7 @@ import {boot} from './helpers.mjs';
 const {items,meta}=JSON.parse(fs.readFileSync('catalog/reviewed-catalog.json'));
 const plan=JSON.parse(fs.readFileSync('catalog/taxonomy-proposal-v21.json'));
 const key=x=>JSON.stringify([x.legacy_type||x.type,x.group,x.category]);
-const now=new Date('2026-10-15T15:00:00+08:00');
+const now=new Date('2026-12-10T12:00:00+08:00');
 
 test('all 1016 records have one daily use route, with 1000 visible and no duplicate records',()=>{
  assert.equal(TYPE_ORDER.length,12);assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync('catalog/categories.json'))),TYPE_ORDER);assert.equal(new Set(TYPE_ORDER).size,12);assert.equal(meta.visible_count,1000);assert.equal(items.length,1016);assert.equal(new Set(items.map(x=>x.id)).size,1016);
@@ -19,8 +19,10 @@ test('all 1016 records have one daily use route, with 1000 visible and no duplic
 
 test('classification alone cannot upgrade pending records or refresh old prices',()=>{
  const old=new Map(JSON.parse(fs.readFileSync('catalog/legacy-original.json')).map(x=>[x.id,x]));
- for(const x of items.filter(x=>x.review.status==='pending')){const p=old.get(x.id).price;assert.deepEqual([x.price.min,x.price.max,x.price.observed_at],[p.min,p.max,p.updated_at]);assert.equal(x.review.physical_tested,false);}
- for(const name of ['ikea-a','ikea-b','sports','tech']){const file=JSON.parse(fs.readFileSync('catalog/additions-'+name+'.json')),source=Array.isArray(file)?file:file.items;for(const x of source){const target=items.find(v=>v.id===x.id);assert.deepEqual(target.price,x.price);assert.deepEqual(target.source,x.source);assert.deepEqual(target.review,x.review);}}
+ const demoted=items.filter(x=>x.review.issues?.includes('近期价格未取得当期证据'));assert.equal(demoted.length,41);
+ for(const x of items.filter(x=>x.review.status==='pending'&&!x.review.issues?.includes('近期价格未取得当期证据'))){const p=old.get(x.id).price;assert.deepEqual([x.price.min,x.price.max,x.price.observed_at],[p.min,p.max,p.updated_at]);assert.equal(x.review.physical_tested,false);}
+ for(const x of demoted){assert.equal(x.review.status,'pending');assert.equal(x.price.kind,'historical');assert.equal(x.price.url,null);assert.equal(x.isNew,false);assert.equal(x.review.physical_tested,false);assert.deepEqual(x.review,{status:'pending',checked_at:'2026-10-11',issues:['近期价格未取得当期证据'],physical_tested:false});}
+ for(const name of ['ikea-a','ikea-b','sports','tech']){const file=JSON.parse(fs.readFileSync('catalog/additions-'+name+'.json')),source=Array.isArray(file)?file:file.items;for(const x of source){const target=items.find(v=>v.id===x.id);if(target.review.status==='documented'){assert.deepEqual(target.price,x.price);assert.deepEqual(target.source,x.source);assert.deepEqual(target.review,x.review);}else{assert.deepEqual(target.price,{kind:'historical',currency:'CNY',min:x.price.min,max:x.price.max,observed_at:x.price.observed_at,url:null});assert.deepEqual(target.source,x.source);assert.equal(target.isNew,false);assert.deepEqual(target.review,{status:'pending',checked_at:'2026-10-11',issues:['近期价格未取得当期证据'],physical_tested:false});}}}
  assert.equal(filterCatalog(items,{...freshState(),scope:'documented',type:'健康用品'},[],now).length,0);
 });
 

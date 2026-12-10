@@ -1,14 +1,6 @@
 {
-  "checked_at": "2026-10-14",
+  "checked_at": "2026-12-10",
   "observations": [
-    {
-      "id": 682,
-      "amount": 74.99,
-      "url": "https://www.ikea.cn/cn/zh/p/ikea-365-fu-gai-shi-pin-he-chang-fang-xing-bo-li-huo-shu-zhi-s09276773/",
-      "label": "宜家中国公开标价",
-      "variant": "货号 092.767.73；玻璃盒及硅树脂盖，1 L",
-      "note": "页面显示地区缺货提示；参考标价不表示现货。"
-    },
     {
       "id": 683,
       "amount": 9.99,
