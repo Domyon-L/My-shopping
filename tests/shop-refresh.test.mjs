@@ -114,7 +114,10 @@ test('built entry has one bundled stylesheet and Open Graph tags',()=>{
  assert(html.includes('<meta property="og:type" content="website">'));
  const ogImage=html.match(/<meta property="og:image" content="([^"]+)">/);
  assert(ogImage);
- assert(ogImage[1].startsWith('https://domyon-l.github.io/My-shopping/assets/og-image.'));
- assert(ogImage[1].endsWith('.png'));
+ // The build uses the PNG brand card when dist/og-image.png is present and
+ // falls back to the SVG mark when it is absent (the PNG cannot travel
+ // through the text-only sync); either fingerprinted asset is a valid image.
+ assert(ogImage[1].startsWith('https://domyon-l.github.io/My-shopping/assets/'));
+ assert(/og-image\.[a-f0-9]+\.png$|domyon-mark\.[a-f0-9]+\.svg$/.test(ogImage[1]));
  assert(fs.existsSync('dist/assets/'+ogImage[1].split('/assets/')[1]));
 });

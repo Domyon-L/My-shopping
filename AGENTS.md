@@ -85,3 +85,9 @@
 - Renamed the CI workflow file from `.github/workflows/webpack.yml` to `.github/workflows/checks.yml`. The workflow name "Catalog and interaction checks" and all steps are unchanged.
 - Removed the outdated root deployment archives `site-deploy.tar.gz` and `site-v8.tar.gz` from the working tree; both remain recoverable from Git history. Do not re-add them and do not treat them as current releases.
 - These housekeeping decisions supersede the earlier "preserve existing archives" wording for those two root files. Continue to preserve `archives/` snapshots and the repository history.
+
+## Redesign requested 2026-12-10 (user-directed, supersedes the conflicting rules above)
+- The user asked for a proper shopping site with free rein on details, keeping the starry entrance. Two earlier rules are superseded by that direction: product cards DO show real merchant photos from `image_source` (only genuine photos, never placeholders or generic images; cards without a photo keep their existing look), and a visible labelled top-bar 分类 dropdown exists alongside the sidebar drawer (v21's "do not bring back a visible desktop classification toggle" referred to the sidebar edge handle, not this dropdown).
+- Premium finish: one restrained champagne-gold accent for primary actions and prices, Songti serif display type, refined cards with hover lift; system fonts only, no remote font or CDN dependency. The light/day theme keeps the same gold.
+- The starry entrance is kept and now auto-advances on first visit after the channel duration; returning visitors go straight to the shop. The entry confirm dialog is pre-existing passage machinery, left as is.
+- `og:image` uses the PNG brand card when `dist/og-image.png` is present and falls back to the SVG mark when it is absent (the PNG cannot travel through the text-only sync); the Open Graph test accepts either fingerprinted asset. The first screen now leads with the 百元有据好物 product row directly under the header.
